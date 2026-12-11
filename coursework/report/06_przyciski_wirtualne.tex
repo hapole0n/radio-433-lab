@@ -1,0 +1,11 @@
+\section{Przyciski wirtualne}
+\subsection{Przyciski dla wszystkich wyjść}
+Instrukcja wymagała przycisków wirtualnych do sterowania wszystkimi wyjściami, po jednym przycisku na kanał. Dodaliśmy takie przyciski w~aplikacji i~wszystkie działały. Zrzutów z~tego zadania nie mamy.
+
+\subsection{Włączanie i~wyłączanie żarówki po 1~minucie}
+
+\zdjeciapara{r07a_scena_wp_1min}{Scena \kod{Wp_1min} – włączenie żarówki po 1~min}{zrzut ekranu z~aplikacji eWeLink.}{r07b_scena_wp_1min_off}{Scena \kod{Wp_1min_off} – wyłączenie żarówki po 1~min}{zrzut ekranu z~aplikacji eWeLink.}
+
+Kolejne dwa przyciski wirtualne miały włączać i~wyłączać żarówkę po 1~min. Zrobiliśmy je jako sceny ręczne \kod{Wp_1min} i~\kod{Wp_1min_off} (rys.~\ref{rys:r07a_scena_wp_1min} i~\ref{rys:r07b_scena_wp_1min_off}). W~części \blok{Jeżeli – to wywołuje} jest warunek \blok{Dotknij, aby wykonać}. Oznacza to, że scenę uruchamia się przyciskiem w~aplikacji. Scena ma też ustawioną \blok{Ikonę}.
+
+W~części \blok{To} pierwszym działaniem jest \blok{Opóźnienie} 0~h~1~min~0~s. Drugim działaniem w~scenie \kod{Wp_1min} jest włączenie żarówki B05-B, a~w~scenie \kod{Wp_1min_off} jej wyłączenie. Poniżej jest opcja \blok{Dodaj do ekranu głównego}. Te sceny też zadziałały. Po minucie od naciśnięcia przycisku żarówka się włączała albo wyłączała.

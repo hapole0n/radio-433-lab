@@ -1,0 +1,8 @@
+\section{Harmonogram zależny od wschodu i~zachodu słońca}
+Według instrukcji żarówka miała się włączać 30~minut po zachodzie słońca i~wyłączać 30~minut przed wschodem. Ustawiliśmy do tego dwie sceny: \kod{On_30min} i~\kod{Off_30min} (rys.~\ref{rys:r08a_scena_on_30min} i~\ref{rys:r08b_scena_off_30min}). Innego harmonogramu dla tego zadania nie robiliśmy.
+
+W~części \blok{Jeżeli} sceny \kod{On_30min} wybraliśmy opcję \blok{spełniony dowolny warunek}. Warunkiem jest \blok{Wschód, 30~minut po} dla Lublina. W~części \blok{To} jest włączenie żarówki B05-B. Scena jest \blok{Włączona}, a~\blok{Okres działania} to 24~godziny. Scena \kod{Off_30min} ma warunek \blok{Zachód, 30~minut po}, też dla Lublina, i~wyłącza żarówkę.
+
+\zdjeciapara{r08a_scena_on_30min}{Scena \kod{On_30min} – włączenie żarówki 30~minut po wschodzie}{zrzut ekranu z~aplikacji eWeLink.}{r08b_scena_off_30min}{Scena \kod{Off_30min} – wyłączenie żarówki 30~minut po zachodzie}{zrzut ekranu z~aplikacji eWeLink.}
+
+Na zrzutach widać, że pomyliliśmy warunki. Włączenie ustawiliśmy 30~minut po wschodzie, a~wyłączenie 30~minut po zachodzie. Zgodnie z~instrukcją powinno być włączenie 30~minut po zachodzie i~wyłączenie 30~minut przed wschodem. Przy naszych ustawieniach żarówka świeciłaby w~dzień, a~nie wieczorem i~w~nocy. Wyniku działania tych scen nie mamy na zrzutach.
