@@ -1,0 +1,15 @@
+\section{Brama radiowa i~pilot}
+\subsection{Parowanie bramy i~pilota}
+Bramę radiową sparowaliśmy z~aplikacją. Na liście urządzeń jest widoczna jako \kod{RFBridge433} (rys.~\ref{rys:r04a_lista_urzadzen}). Potem zaprogramowaliśmy w~bramie przyciski pilota. Zgodnie z~instrukcją pilota z~8~przyciskami ustawiliśmy jako dwa piloty 4-przyciskowe. W~aplikacji pilot ma nazwę \kod{Mój pilot}, a~jego przyciski nazywają się np. \kod{Przycisk2} i~\kod{Przycisk3}. Polecenie z~pilota przechodzi taką drogę: przycisk pilota~→ brama (radio 433~MHz)~→ scena w~aplikacji~→ przekaźnik przez Wi-Fi.
+
+\subsection{Przyciski 1–5}
+Przyciski od 1 do 5 zaprogramowaliśmy według instrukcji i~wszystkie działały. Tego kroku nie mamy na zrzutach. Przycisk~1 przełączał przekaźnik POWR2. Instrukcja kazała zwrócić uwagę na czas reakcji. Opóźnienie było wyraźne, wynosiło kilka sekund, a~czasem przekaźnik nie reagował od razu.
+
+Przyciski 2 i~3 sterowały przekaźnikami 2-kanałowymi DUALR2 i~DUALR3. Przycisk~2 włączał kanał pierwszy i~wyłączał drugi. Przycisk~3 robił odwrotnie: wyłączał kanał pierwszy i~włączał drugi. Przycisk~4 wyłączał wszystkie urządzenia, a~przycisk~5 przełączał żarówkę.
+
+\subsection{Przyciski 6 i~7}
+Dla przycisków 6 i~7 ustawiliśmy sceny \kod{P6} i~\kod{P7}. Nazwy scen odpowiadają numerom przycisków z~instrukcji. Na rys.~\ref{rys:r06a_scena_p6} widać ekran \blok{Edytuj scenę} dla sceny \kod{P6}. W~części \blok{Jeżeli} wybraliśmy opcję \blok{spełniony dowolny warunek}. Warunkiem jest brama \kod{RFBridge433} i~przycisk \kod{Mój pilot Przycisk2} w~domu \blok{My Home}. W~części \blok{To} jest jedno działanie: włączenie żarówki B05-B (\blok{wł.}). Scena jest \blok{Włączona}, a~\blok{Okres działania} wynosi 24~godziny.
+
+\zdjeciapara{r06a_scena_p6}{Scena \kod{P6} – przycisk 6 pilota włącza żarówkę}{zrzut ekranu z~aplikacji eWeLink.}{r06b_scena_p7}{Scena \kod{P7} – przycisk 7 pilota wyłącza żarówkę}{zrzut ekranu z~aplikacji eWeLink.}
+
+Scena \kod{P7} reaguje na przycisk \kod{Mój pilot Przycisk3} i~wyłącza żarówkę (rys.~\ref{rys:r06b_scena_p7}). Obie sceny działały.
