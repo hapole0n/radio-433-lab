@@ -1,0 +1,29 @@
+\section{Stanowisko i~urządzenia}
+Stanowisko widać na rys.~\ref{rys:r01_stanowisko}. Na stole stała żarówka wkręcona w~oprawkę. Świeciła wtedy na zielono-turkusowo. Obok leżały przekaźniki Sonoff w~białych obudowach. Na DUALR2 paliła się niebieska dioda. POWR2 ma na obudowie napis „Power Measuring WiFi Switch” i~świeciła na nim czerwona dioda. DUALR3 to mały biały moduł z~zaciskami, wśród których są S1 i~S2. Dalej stała czarna brama radiowa Sonoff z~zielonym napisem. Na stole była też listwa zasilająca. Obok bramy leżał biały pilot z~8~przyciskami ułożonymi w~dwóch rzędach po cztery (rys.~\ref{rys:r02_pilot_i_brama}).
+
+\zdjeciapara{r01_stanowisko}{Stanowisko – żarówka, przekaźniki DUALR2, POWR2, DUALR3 i~brama radiowa}{zdjęcie własne.}{r02_pilot_i_brama}{Pilot radiowy 433~MHz z~8~przyciskami}{zdjęcie własne.}
+
+Na początku instrukcji jest lista potrzebnych urządzeń (rys.~\ref{rys:r03a_instrukcja_urzadzenia}). Oprócz telefonu i~routera wymienia bramę radiową, pilota 8-kanałowego, żarówkę LED oraz trzy przekaźniki zdalnie sterowane: jeden 1-kanałowy i~dwa 2-kanałowe. Pierwsze zadania to instalacja darmowej aplikacji eWeLink ze sklepu Google i~połączenie telefonu z~siecią Wi-Fi. Potem trzeba było zalogować się na istniejące konto. Wierszy z~danymi sieci i~konta nie pokazujemy na rysunkach.
+
+\instrukcja{r03a_instrukcja_urzadzenia}{0.95}{Instrukcja – potrzebne urządzenia i~dwa pierwsze zadania}
+
+Dalsze zadania widać na rys.~\ref{rys:r03b_instrukcja_zadania}. Najpierw należało sparować przekaźniki, każde urządzenie osobno, i~sprawdzić ich działanie. Potem przyszła kolej na żarówkę LED RGB: parowanie, regulacja jasności, temperatury barwowej i~kolorów oraz ocena scen producenta. Urządzenia miały po zaniku zasilania wracać do stanu włączonego. Następnie trzeba było sparować bramę i~zaprogramować w~niej przyciski pilota jako dwa piloty 4-przyciskowe. Instrukcja przypisuje funkcję każdemu przyciskowi od 1 do 7 i~każe dodać przyciski wirtualne. Na końcu listy są przyciski wirtualne włączające i~wyłączające żarówkę po 1~min oraz harmonogram zależny od wschodu i~zachodu słońca. Do tego dochodzą sceny powiązane i~scena według własnego pomysłu. Zrzuty ekranu z~aplikacji mają trafić do sprawozdania razem z~opisem.
+
+\instrukcja{r03b_instrukcja_zadania}{0.95}{Instrukcja – zadania od parowania przekaźników do zrzutów ekranu}
+
+Urządzenia Wi-Fi pracują w~sieci 2,4~GHz, dlatego instrukcja wymagała routera 2,4~GHz. Brama odbiera sygnał radiowy 433~MHz z~pilota i~przekazuje go do aplikacji przez Wi-Fi. Dzięki temu przycisk pilota może uruchomić scenę. Wszystkie urządzenia z~instrukcji zebraliśmy w~tabeli~\ref{tab:urzadzenia}. Routera nie ma na zdjęciach, więc w~tabeli podajemy tylko sieć Wi-Fi laboratorium.
+
+\begin{tabela}{Urządzenia na stanowisku}{urzadzenia}{opracowanie własne.}
+\begin{tabularx}{\szertab}{|>{\hsize=1.0\hsize}Y|>{\hsize=0.9\hsize}Y|>{\hsize=1.1\hsize}Y|}
+\hline
+\nagll{Urządzenie z~instrukcji} & \nagl{Model / nazwa w~aplikacji} & \nagl{Rola na zajęciach} \\ \hline
+telefon z~systemem Android & telefon z~aplikacją eWeLink & sterowanie urządzeniami, sceny, zrzuty ekranu \\ \hline
+router Wi-Fi 2,4~GHz & sieć Wi-Fi laboratorium & połączenie telefonu i~urządzeń \\ \hline
+brama radiowa 433~MHz & brama Sonoff, \kod{RFBridge433} & odbiór sygnału z~pilota i~przekazanie go do aplikacji \\ \hline
+pilot radiowy 433~MHz, 8~przycisków & pilot Sonoff, \kod{Mój pilot} & przyciski 1–7 wyzwalające działania i~sceny \\ \hline
+żarówka LED RGB & B05-B & jasność, temperatura barwowa, kolory, sceny z~żarówką \\ \hline
+przekaźnik 1-kanałowy & POWR2 & przycisk~1, scena powiązana z~żarówką \\ \hline
+przekaźnik 2-kanałowy & DUALR2 & przyciski 2 i~3 \\ \hline
+przekaźnik 2-kanałowy & DUALR3 & przyciski 2 i~3 \\ \hline
+\end{tabularx}
+\end{tabela}
