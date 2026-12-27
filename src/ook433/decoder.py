@@ -35,7 +35,7 @@ class Decoder:
         self.t = self.pos = self.cell = self.checks = 0
         self.head = self.mid = self.tail = 0
         self.frame, self.vote = [0] * nbits, [0] * nbits
-        self.frames = self.proof = self.quiet = 0
+        self.frames = self.proof = self.quiet = self.fresh = 0
         self.bits: tuple[int, ...] | None = None
 
     def push(self, x: int) -> Found | None:
@@ -98,9 +98,9 @@ class Decoder:
         if self.cell < self.nbits:
             return None
         self.busy = False
-        self.frames = 2 if self.frames and self.vote == self.frame else 1
-        self.vote = list(self.frame)
-        if self.mode == TWICE and self.frames < 2:
+        equal = self.now < self.fresh and self.vote == self.frame
+        self.vote, self.fresh = list(self.frame), self.now + self._two_frames()
+        if self.mode == TWICE and not equal:
             return None
         return self._emit(tuple(self.frame), 2 if self.mode == TWICE else 1)
 

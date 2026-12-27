@@ -113,6 +113,13 @@ def test_the_same_button_again_after_a_pause_is_a_second_press(mode):
     assert bits_of(fast(row([(bits, 4), (bits, 4)], rng, gap=5000), mode)) == [bits, bits]
 
 
+def test_two_equal_frames_have_to_belong_to_one_press():
+    rng = np.random.default_rng(20)
+    bits = random_code(rng)
+    assert decode(row([(bits, 1), (bits, 1)], rng, snr=20, gap=5000), TWICE) == []
+    assert bits_of(decode(row([(bits, 1), (bits, 1)], rng, snr=20), TWICE)) == [bits]
+
+
 @pytest.mark.parametrize("mode", MODES)
 def test_another_button_without_a_pause(mode):
     rng = np.random.default_rng(15)

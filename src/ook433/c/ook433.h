@@ -34,6 +34,7 @@ typedef struct {
     int32_t vote[OOK_MAX_BITS];
     uint8_t frames, sent, proof;
     uint32_t quiet; /* the same code before this moment belongs to the same press */
+    uint32_t fresh; /* TWICE: until then the last good frame may be the first one of two */
     /* result */
     uint8_t have, out_frames;
     uint16_t out_t;

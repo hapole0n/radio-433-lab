@@ -78,7 +78,7 @@ static uint16_t sync_unit(uint16_t h, uint16_t l)
 static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
 {
     uint32_t c = ((uint32_t)h + l) * 256, h256 = (uint32_t)h * 256, t = d->t;
-    uint8_t b[OOK_MAX_BITS], i, equal = 1;
+    uint8_t b[OOK_MAX_BITS], i, equal = (int32_t)(d->now - d->fresh) < 0;
     if (open ? h256 > 4 * t : (c * 4 < 11 * t || c * 4 > 21 * t)) {
         d->busy = 0;
         return 0;
@@ -91,8 +91,8 @@ static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
         if (d->vote[i] != d->frame[i]) equal = 0;
         d->vote[i] = d->frame[i];
     }
-    d->frames = equal && d->frames ? 2 : 1;
-    if (d->mode == OOK_TWICE && d->frames < 2) return 0;
+    d->fresh = d->now + two_frames(d);
+    if (d->mode == OOK_TWICE && !equal) return 0;
     return emit(d, b, d->mode == OOK_TWICE ? 2 : 1);
 }
 

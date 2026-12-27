@@ -16,6 +16,9 @@ from ook433 import TWICE, VOTE, WIDTHS, decode, ev1527
 from ook433.native import C_DIR
 from ook433.signal import FS, press
 
+sys.path.insert(0, str(Path(__file__).parent))
+from measure import compact  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CLOCK = 16_000_000
 FLAGS = ["-mmcu=atmega328p", f"-DF_CPU={CLOCK}UL", "-O2", "-fno-common", "-std=gnu99", "-Wall", "-Wextra", f"-I{C_DIR}"]
@@ -35,8 +38,9 @@ def size_of_decoder(folder: Path) -> dict[str, int]:
 def run(samples: np.ndarray, mode: int, folder: Path) -> tuple[list[tuple], int, int, int]:
     """Presses found on the microcontroller, mean and largest number of cycles for a sample, largest delay in cycles."""
     numbers = ",".join(map(str, samples))
-    (folder / "samples.h").write_text(f"#define N_SAMPLES {samples.size}u\n#define MODE {mode}\n#define PERIOD {CLOCK // FS}\n"
-                                      f"static const uint16_t samples[] PROGMEM = {{{numbers}}};\n")
+    settings = {"N_SAMPLES": f"{samples.size}u", "MODE": mode, "PERIOD": CLOCK // FS}
+    (folder / "samples.h").write_text("".join(f"#define {k} {v}\n" for k, v in settings.items())
+                                      + f"static const uint16_t samples[] PROGMEM = {{{numbers}}};\n")
     elf = folder / "bench.elf"
     subprocess.run(["avr-gcc", *FLAGS, f"-I{folder}", str(ROOT / "firmware/bench.c"), str(C_DIR / "ook433.c"),
                     "-o", str(elf)], check=True)
@@ -83,7 +87,7 @@ if __name__ == "__main__":
     print(json.dumps(r, indent=2))
     if args.save:
         everything = json.loads(args.save.read_text()) if args.save.exists() else {}
-        args.save.write_text(json.dumps(everything | {"avr": r}, indent=2) + "\n")
+        args.save.write_text(compact(everything | {"avr": r}))
     if r["same_answer_as_python"] != r["signals"]:
         sys.exit("the microcontroller and Python do not agree")
     if any(r[m]["load_percent"] > 90 for m in ("widths", "twice", "vote")):
