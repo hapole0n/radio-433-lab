@@ -115,7 +115,7 @@ def read_so_far(w: Watched, now: int) -> tuple[list[int | None], int | None]:
 
 def banner() -> tuple[list[np.ndarray], int]:
     blue = Image.open(PHOTOS / "stand_blue.jpg")
-    green = Image.open(PHOTOS / "lamp_green.jpg")
+    remote = Image.open(PHOTOS / "remote.jpg")
     base = ostre.Ostry(840, 280)
     c = base.window(
         8,
@@ -140,12 +140,15 @@ def banner() -> tuple[list[np.ndarray], int]:
         base.text(c.x + 32, c.y + 110 + i * 21, text, "ui")
     rx, ry = 292, 34
     shots = []
-    for button, photo, place, seed in ((6, blue, (0.36, 0.42, 1.35), 3), (5, green, (0.45, 0.62, 1.06), 8)):
+    for button, photo, place, seed, words in (
+        (6, blue, (0.36, 0.42, 1.35), 3, "button 6, scene P6: lamp on"),
+        (2, remote, (0.5, 0.62, 1.0), 8, "button 2: relays, 1 on and 2 off"),
+    ):
         w = Watched(sc.code_of_button(button), 13, seed, 3)
-        shots.append((button, w, ostre.kadr(photo, 196, 124, *place)))
+        shots.append((button, w, ostre.kadr(photo, 196, 124, *place), words))
     frames, step, span = [], 52, 420
     last_photo = shots[-1]
-    for number, (button, w, photo) in enumerate(shots):
+    for number, (button, w, photo, words) in enumerate(shots):
         said = w.found[0].at
         steps = [0] * 5 + list(range(step, said + step, step)) + [said + step] * 26
         other = shots[number - 1][0]
@@ -178,7 +181,7 @@ def banner() -> tuple[list[np.ndarray], int]:
             s.text(
                 c.x + 4,
                 c.y + 45,
-                f"button {button}: lamp on" if done else ("reading" if on_air else "waiting"),
+                words if done else ("reading" if on_air else "waiting"),
                 "uib" if done else "ui",
                 NAVY if done else BLACK,
             )

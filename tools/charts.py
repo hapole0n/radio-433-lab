@@ -161,7 +161,22 @@ def stand() -> None:
     ostre.zapisz([s.gotowa()], ASSETS / "stand.webp", 1000, quality=86)
 
 
+def lamp() -> None:
+    """The lamp in class and the two scenes of the sun with the wrong conditions."""
+    s = ostre.Ostry(840, 392)
+    screens = ROOT / "coursework" / "screens"
+    for x, w, path, title, note, place in (
+        (8, 424, PHOTOS / "lamp_green.jpg", "lamp.jpg", "the lamp and its colour in the app", (0.42, 0.6, 1.0)),
+        (440, 194, screens / "r08a_scena_on_30min.jpg", "On_30min", "sunrise + 30 min: on", (0.5, 0.42, 1.0)),
+        (640, 194, screens / "r08b_scena_off_30min.jpg", "Off_30min", "sunset + 30 min: off", (0.5, 0.42, 1.0)),
+    ):
+        c = s.window(x, 8, w, 376, title, "camera_photo", status=note)
+        b = Box(c.x + 1, c.y + 1, c.w - 2, c.h - 2)
+        s.foto(b, ostre.kadr(Image.open(path), b.w, b.h, *place))
+    ostre.zapisz([s.gotowa()], ASSETS / "lamp.webp", 1000, quality=86)
+
+
 if __name__ == "__main__":
-    for f in (noise, others, sun, stand):
+    for f in (noise, others, sun, stand, lamp):
         f()
         print(f.__name__)
