@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+*.so
+*.elf
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.ipynb_checkpoints/

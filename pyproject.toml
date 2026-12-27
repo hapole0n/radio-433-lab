@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ook433"
+version = "1.0.0"
+description = "Simulated 433 MHz remote control: pulses, noise, a decoder in C and in Python, fixed and rolling codes, scenes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8", "pillow>=10"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+ook433 = "ook433.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["ook433"]
+
+[tool.setuptools.package-data]
+ook433 = ["c/*.c", "c/*.h", "*.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tools/style"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
