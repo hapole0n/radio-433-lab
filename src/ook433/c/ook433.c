@@ -5,7 +5,7 @@
 
 #define T_MIN 3 /* samples, 150 us */
 #define T_MAX 24 /* samples, 1200 us */
-#define GOOD 34 /* a frame counts when 34 of its 48 checks are right, noise reaches that once in 370 tries */
+#define GOOD 34 /* a frame counts when 34 of its 48 checks are right, a coin for every check would reach that once in 360 tries */
 #define SURE 24 /* checks above GOOD that end the wait for more frames */
 #define ENOUGH 8 /* the same when no more frames come */
 
