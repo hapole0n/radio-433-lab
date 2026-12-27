@@ -61,7 +61,7 @@ static void start_frame(ook_t *d, uint8_t fly)
 {
     d->busy = 1;
     d->fly = fly;
-    d->gap = d->cell = d->checks = 0;
+    d->gap = d->cell = d->checks = d->dark = 0;
     d->head = d->mid = d->tail = 0;
 }
 
@@ -164,6 +164,11 @@ static uint8_t clock_step(ook_t *d, int16_t above, uint8_t rise)
     d->pos += 256;
     if (d->pos < 4 * t) return 0;
     d->pos -= 4 * t;
+    if (d->head > 0) d->dark = 0;
+    else if (++d->dark == 4) { /* every bit begins with a pulse: this is silence and not a frame */
+        d->busy = 0;
+        return end_press(d);
+    }
     d->frame[d->cell++] = d->mid;
     d->checks += (d->head > 0) + (d->tail < 0);
     d->head = d->mid = d->tail = 0;

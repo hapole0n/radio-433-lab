@@ -32,7 +32,7 @@ class Decoder:
         self.li = self.level = self.hi = self.lo = 0
         self.run = self.high = self.pulse = self.pause = self.now = 0
         self.busy = self.fly = self.gap = self.sent = False
-        self.t = self.pos = self.cell = self.checks = 0
+        self.t = self.pos = self.cell = self.checks = self.dark = 0
         self.head = self.mid = self.tail = 0
         self.frame, self.vote = [0] * nbits, [0] * nbits
         self.frames = self.proof = self.quiet = self.fresh = 0
@@ -94,7 +94,7 @@ class Decoder:
 
     def _start_frame(self, fly: bool) -> None:
         self.busy, self.fly, self.gap = True, fly, False
-        self.cell = self.checks = self.head = self.mid = self.tail = 0
+        self.cell = self.checks = self.dark = self.head = self.mid = self.tail = 0
 
     def _widths_pair(self, h: int, low: int, still_low: bool) -> Found | None:
         c, t = (h + low) * 256, self.t
@@ -135,6 +135,10 @@ class Decoder:
         if self.pos < 4 * t:
             return None
         self.pos -= 4 * t
+        self.dark = 0 if self.head > 0 else self.dark + 1
+        if self.dark == 4:  # every bit begins with a pulse: this is silence and not a frame
+            self.busy = False
+            return self._end_press()
         self.frame[self.cell] = self.mid
         self.cell += 1
         self.checks += (self.head > 0) + (self.tail < 0)

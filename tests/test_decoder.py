@@ -134,6 +134,13 @@ def test_c_and_python_agree_on_very_long_pulses_and_pauses():
         assert bits_of(native.decode(x, mode)) == [(1, 0) * 12]
 
 
+def test_silence_inside_a_frame_is_not_a_row_of_zeros():
+    rng = np.random.default_rng(23)
+    wave = transmit(Remote((0,) * 24, 1), rng)
+    wave[(32 + 4 * 12) * 7 :] = 0  # the remote falls silent after 12 bits
+    assert decode(receive([(wave, 0.0, 0)], Channel(25), rng)) == []
+
+
 def test_two_equal_frames_have_to_belong_to_one_press():
     rng = np.random.default_rng(20)
     bits = random_code(rng)
@@ -153,12 +160,12 @@ def test_another_button_without_a_pause(mode):
 def test_a_stronger_remote_in_the_middle_of_a_frame_rarely_makes_a_wrong_code():
     rng = np.random.default_rng(19)
     wrong = 0
-    for _ in range(100):
+    for _ in range(200):
         a, b = random_code(rng), random_code(rng)
         wave_a, wave_b = (transmit(Remote(c, 4, rng.uniform(0.8, 1.2)), rng) for c in (a, b))
         x = receive([(wave_a, 0.0, 0), (wave_b, 12.0, int(rng.integers(wave_a.size)))], Channel(20), rng)
         wrong += sum(f not in (a, b) for f in bits_of(fast(x)))
-    assert wrong <= 4  # it was 11 before a frame was limited to one vote for every bit
+    assert wrong <= 10  # about 2 in 100, it was 11 in 100 while a loud frame could outvote the others
 
 
 @needs_cc

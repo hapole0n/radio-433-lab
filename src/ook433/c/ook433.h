@@ -26,7 +26,7 @@ typedef struct {
     uint32_t now;
     /* the frame that is being read */
     uint8_t busy, fly, gap; /* fly: started by the clock and not by a pause that was seen */
-    uint8_t cell, checks;
+    uint8_t cell, checks, dark; /* dark: bits in a row without a pulse */
     uint16_t t;  /* unit T, 1/256 of a sample */
     int32_t pos; /* place inside the cell or the pause, 1/256 of a sample */
     int32_t head, mid, tail;
