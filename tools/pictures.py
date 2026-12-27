@@ -226,8 +226,8 @@ def vote_window(s, b: Box, w: Watched, now: int) -> None:
 
 def decode() -> tuple[list[np.ndarray], int]:
     """Three weak frames, one after another. None of them is clean, together they are."""
-    button, snr, step, span = 6, 7.5, 26, 640
-    w = Watched(sc.code_of_button(button), snr, 71, 4)
+    button, snr, step, span = 6, 7, 26, 640
+    w = Watched(sc.code_of_button(button), snr, 376, 4)
     lost, said = lost_frames(w.x), w.found[0]
     frames = []
     for now in [*range(step, said.at + step, step)] + [said.at + step] * 34:
