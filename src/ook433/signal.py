@@ -45,7 +45,7 @@ def transmit(remote: Remote, rng: np.random.Generator) -> np.ndarray:
     on = np.arange(units.size) % 2 == 0
     area = np.concatenate([[0.0], np.cumsum(np.diff(edges) * on)])
     n = int(np.ceil(edges[-1])) + 1
-    return np.diff(np.interp(np.arange(n + 1) + rng.random() - 0.5, edges, area))
+    return np.diff(np.interp(np.arange(n + 1) - rng.random(), edges, area))
 
 
 def _automatic_gain(envelope: np.ndarray, tau: float) -> np.ndarray:
