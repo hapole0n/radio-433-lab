@@ -117,8 +117,8 @@ static uint8_t end_frame(ook_t *d)
     return d->proof >= SURE ? speak(d) : 0;
 }
 
-/* VOTE: moves the clock by one sample. `above` is the distance from the middle, `rise` a new pulse. */
-static uint8_t clock_step(ook_t *d, int32_t above, uint8_t rise)
+/* VOTE: moves the clock by one sample. `above` is its distance from the middle, `rise` says that a pulse begins. */
+static uint8_t clock_step(ook_t *d, int16_t above, uint8_t rise)
 {
     int32_t t = d->t;
     if (d->gap) {
@@ -133,9 +133,9 @@ static uint8_t clock_step(ook_t *d, int32_t above, uint8_t rise)
         if (d->pos * 4 < 3 * t) d->pos -= d->pos >> 1;
         else if ((4 * t - d->pos) * 4 < 3 * t) d->pos += (4 * t - d->pos) >> 1;
     }
-    if (d->pos < t) d->head += above >> 8;
-    else if (d->pos < 3 * t) d->mid += above >> 8;
-    else d->tail += above >> 8;
+    if (d->pos < t) d->head += above;
+    else if (d->pos < 3 * t) d->mid += above;
+    else d->tail += above;
     d->pos += 256;
     if (d->pos < 4 * t) return 0;
     d->pos -= 4 * t;
@@ -150,12 +150,16 @@ uint8_t ook_push(ook_t *d, uint16_t x)
     int32_t v, mid, hyst;
     uint8_t rise = 0, r = 0;
     d->now++;
+    if (x > 1023) x = 1023;
+    d->sum += x - d->last[d->li]; /* the last four samples, a pulse of T = 3 still fills them nearly */
     d->last[d->li] = x;
     d->li = (d->li + 1) & 3;
-    v = ((int32_t)d->last[0] + d->last[1] + d->last[2] + d->last[3]) * 256;
+    v = (int32_t)((uint32_t)d->sum << 8);
     /* automatic level: both sides follow a new extreme quickly and forget it slowly */
-    d->hi += (v - d->hi) >> (v > d->hi ? 2 : 10);
-    d->lo += (v - d->lo) >> (v < d->lo ? 2 : 10);
+    mid = v - d->hi;
+    d->hi += mid > 0 ? mid >> 2 : (mid >> 8) >> 2;
+    mid = v - d->lo;
+    d->lo += mid < 0 ? mid >> 2 : (mid >> 8) >> 2;
     mid = (d->hi + d->lo) >> 1;
     hyst = (d->hi - d->lo) >> 4;
     if (d->run < 60000u) d->run++;
@@ -186,7 +190,7 @@ uint8_t ook_push(ook_t *d, uint16_t x)
             }
         }
     }
-    if (d->mode == OOK_VOTE) return d->busy ? r | clock_step(d, v - mid, rise) : r;
+    if (d->mode == OOK_VOTE) return d->busy ? r | clock_step(d, (int16_t)((v - mid) >> 8), rise) : r;
     /* nothing comes after the last frame that would end its last pause */
     if (d->busy && !d->level && d->cell == d->nbits - 1 && (uint32_t)d->run * 512 > 3 * (uint32_t)d->t)
         r = widths_pair(d, d->high, d->run, 1);

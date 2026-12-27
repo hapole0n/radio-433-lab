@@ -18,7 +18,7 @@ typedef struct {
     /* settings */
     uint8_t mode, nbits;
     /* slicer */
-    uint16_t last[4];
+    uint16_t last[4], sum;
     uint8_t li, level;
     int32_t hi, lo; /* level of the pulses and of the floor, 1/256 of a count */
     uint16_t run, high; /* length of this run and of the last pulse */
@@ -42,7 +42,7 @@ typedef struct {
 
 void ook_init(ook_t *d, uint8_t mode, uint8_t nbits);
 
-/* Takes one sample. Returns 1 when a new press is decoded: bits, out_frames and out_t are valid then. */
+/* Takes one sample, 0 to 1023. Returns 1 when a new press is decoded: bits, out_frames and out_t are valid then. */
 uint8_t ook_push(ook_t *d, uint16_t sample);
 
 #endif

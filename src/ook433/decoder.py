@@ -41,7 +41,7 @@ class Decoder:
     def push(self, x: int) -> Found | None:
         """Takes one sample of the envelope, 0 to 1023."""
         self.now += 1
-        self.last[self.li] = x
+        self.last[self.li] = min(x, 1023)
         self.li = (self.li + 1) & 3
         v = sum(self.last) * 256
         self.hi += (v - self.hi) >> (2 if v > self.hi else 10)
