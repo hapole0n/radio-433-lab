@@ -32,7 +32,7 @@ static void clear_vote(ook_t *d)
     memset(d->vote, 0, sizeof d->vote);
 }
 
-/* Says the result of the vote, unless one of the bits is a coin toss. */
+/* Says the result of the vote, unless a bit has less than a quarter of the average vote. */
 static uint8_t speak(ook_t *d)
 {
     uint8_t b[OOK_MAX_BITS], i, n = d->frames;
@@ -43,7 +43,7 @@ static uint8_t speak(ook_t *d)
         sum += a >> 4;
         if (a < least) least = a;
     }
-    if ((least >> 4) * 6 < sum / d->nbits) return 0;
+    if ((least >> 4) * 4 < sum / d->nbits) return 0;
     d->sent = 1;
     clear_vote(d);
     return emit(d, b, n);
@@ -115,14 +115,24 @@ static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
 static uint8_t end_frame(ook_t *d)
 {
     uint8_t score = (uint8_t)((uint16_t)d->checks * 24 / d->nbits), i, other = 0;
+    int32_t mean = 0;
     d->gap = 1;
     if (score < GOOD) {
         d->busy = 0;
         return end_press(d);
     }
+    /* one bit much stronger than the others: another remote has begun to send, the frame is a mixture */
+    for (i = 0; i < d->nbits; i++) mean += d->frame[i] < 0 ? -d->frame[i] : d->frame[i];
+    mean /= d->nbits;
     for (i = 0; i < d->nbits; i++) {
-        d->vote[i] += d->frame[i];
-        other += (d->frame[i] > 0) != d->bits[i];
+        int32_t v = d->frame[i];
+        if (v > 2 * mean || v < -2 * mean) return 0;
+    }
+    /* a frame has at most one vote for every bit, and less than one for a weak bit */
+    for (i = 0; i < d->nbits; i++) {
+        int32_t v = d->frame[i];
+        d->vote[i] += v > mean ? mean : v < -mean ? -mean : v;
+        other += (v > 0) != d->bits[i];
     }
     /* nearly the code that was said a moment ago: the button is still pressed */
     if ((int32_t)(d->now - d->quiet) < 0 && other <= d->nbits / 8) d->quiet = d->now + two_frames(d);

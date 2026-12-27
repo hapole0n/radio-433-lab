@@ -150,6 +150,17 @@ def test_another_button_without_a_pause(mode):
         assert bits_of(fast(row([(first, 4), (second, 4)], rng, snr=20), mode)) == [first, second]
 
 
+def test_a_stronger_remote_in_the_middle_of_a_frame_rarely_makes_a_wrong_code():
+    rng = np.random.default_rng(19)
+    wrong = 0
+    for _ in range(100):
+        a, b = random_code(rng), random_code(rng)
+        wave_a, wave_b = (transmit(Remote(c, 4, rng.uniform(0.8, 1.2)), rng) for c in (a, b))
+        x = receive([(wave_a, 0.0, 0), (wave_b, 12.0, int(rng.integers(wave_a.size)))], Channel(20), rng)
+        wrong += sum(f not in (a, b) for f in bits_of(fast(x)))
+    assert wrong <= 4  # it was 11 before a frame was limited to one vote for every bit
+
+
 @needs_cc
 @pytest.mark.parametrize("mode", MODES)
 def test_noise_alone_is_never_a_press(mode):

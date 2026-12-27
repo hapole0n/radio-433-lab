@@ -147,7 +147,11 @@ class Decoder:
         if score < GOOD:
             self.busy = False
             return self._end_press()
-        self.vote = [a + b for a, b in zip(self.vote, self.frame, strict=True)]
+        mean = sum(abs(v) for v in self.frame) // self.nbits
+        if any(abs(v) > 2 * mean for v in self.frame):  # another remote has begun to send, the frame is a mixture
+            return None
+        # a frame has at most one vote for every bit, and less than one for a weak bit
+        self.vote = [a + max(-mean, min(mean, v)) for a, v in zip(self.vote, self.frame, strict=True)]
         if self.now < self.quiet:  # nearly the code that was said a moment ago: the button is still pressed
             other = sum((v > 0) != b for v, b in zip(self.frame, self.bits or (), strict=True))
             if other <= self.nbits // 8:
@@ -170,7 +174,7 @@ class Decoder:
 
     def _speak(self) -> Found | None:
         size = [abs(v) for v in self.vote]
-        if (min(size) >> 4) * 6 < sum(a >> 4 for a in size) // self.nbits:
+        if (min(size) >> 4) * 4 < sum(a >> 4 for a in size) // self.nbits:
             return None
         self.sent = True
         bits, n = tuple(int(v > 0) for v in self.vote), self.frames
