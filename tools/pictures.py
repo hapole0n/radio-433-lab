@@ -241,7 +241,7 @@ def decode() -> tuple[list[np.ndarray], int]:
     w = Watched(sc.code_of_button(button), snr, 376, 4)
     lost, said = lost_frames(w.x), w.found[0]
     frames = []
-    for now in [*range(step, said.at + step, step)] + [said.at + step] * 34:
+    for now in [*range(520, said.at + step, step)] + [said.at + step] * 34:
         s = ostre.Ostry(840, 448)
         c = s.window(
             8,
