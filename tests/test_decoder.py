@@ -253,3 +253,10 @@ int main(void) {
     if build.returncode or not shutil.which(str(exe)):
         pytest.skip("this compiler has no sanitizers")
     assert int(subprocess.run([str(exe)], check=True, capture_output=True, text=True).stdout) >= 0
+
+
+@pytest.mark.parametrize("settings", [(3, 24), (VOTE, 0), (VOTE, 97)])
+def test_wrong_settings(settings):
+    for call in (decode, native.decode):
+        with pytest.raises(ValueError):
+            call(np.zeros(4, np.uint16), *settings)

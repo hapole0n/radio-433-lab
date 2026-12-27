@@ -23,7 +23,6 @@ typedef struct {
     int32_t hi, lo; /* level of the pulses and of the floor, 1/256 of a count */
     uint16_t run, high; /* length of this run and of the last pulse */
     uint16_t pulse, pause; /* the last pulse and pause without spikes */
-    uint32_t now;
     /* the frame that is being read */
     uint8_t busy, fly, gap; /* fly: started by the clock and not by a pause that was seen */
     uint8_t cell, checks, dark; /* dark: bits in a row without a pulse */
@@ -34,14 +33,16 @@ typedef struct {
     /* the press that is being read */
     int32_t vote[OOK_MAX_BITS];
     uint8_t frames, sent, proof;
-    uint32_t quiet; /* the same code before this moment belongs to the same press */
-    uint32_t fresh; /* TWICE: until then the last good frame may be the first one of two */
+    /* both count samples down to zero, so they never overflow */
+    uint16_t quiet; /* until then the same code belongs to the same press */
+    uint16_t fresh; /* TWICE: until then the last good frame may be the first one of two */
     /* result */
     uint8_t have, out_frames;
     uint16_t out_t;
     uint8_t bits[OOK_MAX_BITS];
 } ook_t;
 
+/* nbits: length of a frame, at most OOK_MAX_BITS */
 void ook_init(ook_t *d, uint8_t mode, uint8_t nbits);
 
 /* Takes one sample, 0 to 1023. Returns 1 when a new press is decoded: bits, out_frames and out_t are valid then. */

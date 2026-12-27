@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .decoder import VOTE, Found
+from .decoder import TWICE, VOTE, WIDTHS, Found
 
 C_DIR = Path(__file__).with_name("c")
 MAX_BITS = 96
@@ -58,6 +58,8 @@ def _library() -> ctypes.CDLL:
 
 def decode(samples: np.ndarray, mode: int = VOTE, nbits: int = 24, most: int = 64) -> list[Found]:
     """Same call and same answer as ook433.decoder.decode, about a thousand times faster."""
+    if mode not in (WIDTHS, TWICE, VOTE) or not 1 <= nbits <= MAX_BITS:
+        raise ValueError(f"a mode is WIDTHS, TWICE or VOTE, and a frame has 1 to {MAX_BITS} bits")
     x = np.ascontiguousarray(samples, np.uint16)
     out = np.zeros((most, 3 + MAX_BITS), np.int32)
     n = _library().ook_run(

@@ -27,6 +27,8 @@ class Found:
 
 class Decoder:
     def __init__(self, mode: int = VOTE, nbits: int = 24):
+        if mode not in (WIDTHS, TWICE, VOTE) or not 1 <= nbits <= 96:
+            raise ValueError("a mode is WIDTHS, TWICE or VOTE, and a frame has 1 to 96 bits")
         self.mode, self.nbits = mode, nbits
         self.last = [0, 0, 0, 0]
         self.li = self.level = self.hi = self.lo = 0
@@ -41,6 +43,7 @@ class Decoder:
     def push(self, x: int) -> Found | None:
         """Takes one sample of the envelope, 0 to 1023."""
         self.now += 1
+        self.quiet, self.fresh = max(0, self.quiet - 1), max(0, self.fresh - 1)
         self.last[self.li] = min(x, 1023)
         self.li = (self.li + 1) & 3
         v = sum(self.last) * 256
@@ -106,8 +109,8 @@ class Decoder:
         if self.cell < self.nbits:
             return None
         self.busy = False
-        equal = self.now < self.fresh and self.vote == self.frame
-        self.vote, self.fresh = list(self.frame), self.now + self._two_frames()
+        equal = self.fresh > 0 and self.vote == self.frame
+        self.vote, self.fresh = list(self.frame), self._two_frames()
         if self.mode == TWICE and not equal:
             return None
         return self._emit(tuple(self.frame), 2 if self.mode == TWICE else 1)
@@ -156,10 +159,10 @@ class Decoder:
             return None
         # a frame has at most one vote for every bit, and less than one for a weak bit
         self.vote = [a + max(-mean, min(mean, v)) for a, v in zip(self.vote, self.frame, strict=True)]
-        if self.now < self.quiet:  # nearly the code that was said a moment ago: the button is still pressed
+        if self.quiet:  # nearly the code that was said a moment ago: the button is still pressed
             other = sum((v > 0) != b for v, b in zip(self.frame, self.bits or (), strict=True))
             if other <= self.nbits // 8:
-                self.quiet = self.now + self._two_frames()
+                self.quiet = self._two_frames()
         self.frames += 1
         self.proof += score - GOOD
         if self.frames == 16:
@@ -186,8 +189,8 @@ class Decoder:
         return self._emit(bits, n)
 
     def _emit(self, bits: tuple[int, ...], frames: int) -> Found | None:
-        same = self.bits == bits and self.now < self.quiet
-        self.quiet = self.now + self._two_frames()
+        same = self.quiet > 0 and self.bits == bits
+        self.quiet = self._two_frames()
         if same:
             return None
         self.bits = bits

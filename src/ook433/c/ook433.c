@@ -5,19 +5,19 @@
 
 #define T_MIN 3 /* samples, 150 us */
 #define T_MAX 24 /* samples, 1200 us */
-#define GOOD 34 /* a frame counts when 34 of its 48 checks are right, a coin for every check would reach that once in 360 tries */
+#define GOOD 34 /* a frame counts when 34 of its 48 checks are right, tossed coins reach that once in 360 tries */
 #define SURE 24 /* checks above GOOD that end the wait for more frames */
 #define ENOUGH 8 /* the same when no more frames come */
 
-static uint32_t two_frames(const ook_t *d)
+static uint16_t two_frames(const ook_t *d) /* in samples */
 {
-    return ((uint32_t)d->t * (32u + 4u * d->nbits)) >> 7;
+    return (uint16_t)(((uint32_t)d->t * (32u + 4u * d->nbits)) >> 7);
 }
 
 static uint8_t emit(ook_t *d, const uint8_t *bits, uint8_t frames)
 {
-    uint8_t same = d->have && memcmp(d->bits, bits, d->nbits) == 0 && (int32_t)(d->now - d->quiet) < 0;
-    d->quiet = d->now + two_frames(d);
+    uint8_t same = d->have && d->quiet && memcmp(d->bits, bits, d->nbits) == 0;
+    d->quiet = two_frames(d);
     if (same) return 0;
     memcpy(d->bits, bits, d->nbits);
     d->have = 1;
@@ -93,7 +93,7 @@ static uint16_t pause_ends(ook_t *d, uint16_t h, uint16_t l)
 static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
 {
     uint32_t c = ((uint32_t)h + l) * 256, h256 = (uint32_t)h * 256, t = d->t;
-    uint8_t b[OOK_MAX_BITS], i, equal = (int32_t)(d->now - d->fresh) < 0;
+    uint8_t b[OOK_MAX_BITS], i, equal = d->fresh > 0;
     if (open ? h256 > 4 * t : (c * 4 < 11 * t || c * 4 > 21 * t)) {
         d->busy = 0;
         return 0;
@@ -106,7 +106,7 @@ static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
         if (d->vote[i] != d->frame[i]) equal = 0;
         d->vote[i] = d->frame[i];
     }
-    d->fresh = d->now + two_frames(d);
+    d->fresh = two_frames(d);
     if (d->mode == OOK_TWICE && !equal) return 0;
     return emit(d, b, d->mode == OOK_TWICE ? 2 : 1);
 }
@@ -135,7 +135,7 @@ static uint8_t end_frame(ook_t *d)
         other += (v > 0) != d->bits[i];
     }
     /* nearly the code that was said a moment ago: the button is still pressed */
-    if ((int32_t)(d->now - d->quiet) < 0 && other <= d->nbits / 8) d->quiet = d->now + two_frames(d);
+    if (d->quiet && other <= d->nbits / 8) d->quiet = two_frames(d);
     d->frames++;
     d->proof += score - GOOD;
     if (d->frames == 16) return end_press(d);
@@ -179,7 +179,8 @@ uint8_t ook_push(ook_t *d, uint16_t x)
 {
     int32_t v, mid, hyst;
     uint8_t rise = 0, r = 0;
-    d->now++;
+    if (d->quiet) d->quiet--;
+    if (d->fresh) d->fresh--;
     if (x > 1023) x = 1023;
     d->sum += x - d->last[d->li]; /* the last four samples, a pulse of T = 3 still fills them nearly */
     d->last[d->li] = x;
@@ -231,5 +232,5 @@ void ook_init(ook_t *d, uint8_t mode, uint8_t nbits)
 {
     memset(d, 0, sizeof *d);
     d->mode = mode;
-    d->nbits = nbits;
+    d->nbits = nbits && nbits <= OOK_MAX_BITS ? nbits : OOK_MAX_BITS;
 }
