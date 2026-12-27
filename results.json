@@ -719,13 +719,13 @@
  "avr": {
   "cpu": "ATmega328P, 16 MHz, simulated by simavr",
   "cycles_per_sample_period": 800,
-  "flash_bytes": 4506,
-  "ram_bytes": 288,
-  "widths": { "mean_cycles": 513, "most_cycles": 2900, "load_percent": 64.1, "most_us": 181.2, "buffer_samples": 3 },
-  "twice": { "mean_cycles": 512, "most_cycles": 2821, "load_percent": 63.9, "most_us": 176.3, "buffer_samples": 3 },
-  "vote": { "mean_cycles": 625, "most_cycles": 6706, "load_percent": 78.2, "most_us": 419.1, "buffer_samples": 8 },
-  "signals": 12,
-  "same_answer_as_python": 12,
-  "presses_found": 12
+  "flash_bytes": 4854,
+  "ram_bytes": 289,
+  "widths": { "mean_cycles": 515, "most_cycles": 2901, "load_percent": 64.4, "most_us": 181.3, "buffer_samples": 3 },
+  "twice": { "mean_cycles": 515, "most_cycles": 2824, "load_percent": 64.4, "most_us": 176.5, "buffer_samples": 3 },
+  "vote": { "mean_cycles": 606, "most_cycles": 8908, "load_percent": 75.7, "most_us": 556.8, "buffer_samples": 11 },
+  "signals": 6,
+  "same_answer_as_python": 6,
+  "presses_found": 6
  }
 }

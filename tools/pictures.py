@@ -68,7 +68,11 @@ class Watched:
                 self.frames.append((i, d.checks))
             if f:
                 self.found.append(f)
-                self.votes[i] = self.votes[i - 1] + np.array(d.frame)
+                last = np.array(
+                    d.frame
+                )  # the decoder has cleared its votes already: the last frame is added here again
+                limit = np.abs(last).sum() // 24
+                self.votes[i] = self.votes[i - 1] + np.clip(last, -limit, limit)
                 self.count[i] = f.frames
 
 
@@ -211,7 +215,11 @@ def vote_window(s, b: Box, w: Watched, now: int) -> None:
     s.sunken(b, WHITE)
     middle, room = b.y + b.h // 2, b.h // 2 - 16
     s.d.line([(b.x + 3, middle), (b.r - 4, middle)], fill=SHADOW)
-    full = 3 * 14 * 480
+    full = np.abs(w.votes[w.found[0].at - 1]).max()  # as many whole votes as there were frames
+    for k in range(1, w.found[0].frames + 1):
+        away = round(k / w.found[0].frames * room)
+        for x in range(b.x + 4, b.r - 4, 4):
+            s.d.point([(x, middle - away), (x, middle + away)], fill=SHADOW)
     step = (b.w - 16) / 24
     for i, v in enumerate(votes):
         x = round(b.x + 9 + i * step)
@@ -256,7 +264,7 @@ def decode() -> tuple[list[np.ndarray], int]:
             182,
             "votes of the frames, bit by bit",
             "chart",
-            status=["up: one, down: zero", f"frames counted: {w.count[min(now, said.at - 1)]}"],
+            status=["up: one, down: zero, a dotted line for every vote", f"frames: {w.count[min(now, said.at - 1)]}"],
         )
         vote_window(s, Box(c.x + 1, c.y + 1, c.w - 2, c.h - 2), w, now)
         c = s.window(536, 230, 296, 182, "two decoders", "term")
