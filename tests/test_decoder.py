@@ -36,8 +36,9 @@ def random_samples(kind, rng):
     if kind == "automatic gain":
         return press(random_code(rng), rng.uniform(3, 20), rng, agc_ms=rng.uniform(20, 200))
     if kind == "two remotes":
-        waves = [(transmit(Remote(random_code(rng), 3), rng), rng.uniform(-9, 9), int(rng.integers(5000)))
-                 for _ in range(2)]
+        waves = [
+            (transmit(Remote(random_code(rng), 3), rng), rng.uniform(-9, 9), int(rng.integers(5000))) for _ in range(2)
+        ]
         return receive(waves, Channel(rng.uniform(6, 20)), rng)
     if kind == "noise":
         return receive([], Channel(rng.uniform(0, 20), tail_ms=300), rng)
@@ -161,8 +162,22 @@ def test_a_bit_that_cannot_be_read_is_not_guessed():
 
 @needs_cc
 def test_the_size_for_a_microcontroller_compiles_without_warnings(tmp_path):
-    subprocess.run([native.compiler(), "-std=c99", "-pedantic", "-Wall", "-Wextra", "-Wshadow", "-Werror", "-c",
-                    str(native.C_DIR / "ook433.c"), "-o", str(tmp_path / "x.o")], check=True)
+    subprocess.run(
+        [
+            native.compiler(),
+            "-std=c99",
+            "-pedantic",
+            "-Wall",
+            "-Wextra",
+            "-Wshadow",
+            "-Werror",
+            "-c",
+            str(native.C_DIR / "ook433.c"),
+            "-o",
+            str(tmp_path / "x.o"),
+        ],
+        check=True,
+    )
 
 
 @needs_cc
@@ -184,8 +199,19 @@ int main(void) {
 """
     (tmp_path / "main.c").write_text(main)
     exe = tmp_path / "main"
-    build = subprocess.run([native.compiler(), "-O1", "-fsanitize=undefined,address", "-fno-sanitize-recover=all",
-                            f"-I{native.C_DIR}", str(tmp_path / "main.c"), "-o", str(exe)], capture_output=True)
+    build = subprocess.run(
+        [
+            native.compiler(),
+            "-O1",
+            "-fsanitize=undefined,address",
+            "-fno-sanitize-recover=all",
+            f"-I{native.C_DIR}",
+            str(tmp_path / "main.c"),
+            "-o",
+            str(exe),
+        ],
+        capture_output=True,
+    )
     if build.returncode or not shutil.which(str(exe)):
         pytest.skip("this compiler has no sanitizers")
     assert int(subprocess.run([str(exe)], check=True, capture_output=True, text=True).stdout) >= 0

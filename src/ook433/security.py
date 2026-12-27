@@ -57,8 +57,12 @@ class RollingRemote:
     def press(self, button: int) -> tuple[int, ...]:
         self.counter += 1
         tag = _tag(self.key, (self.number, 20), (button, 4), (self.counter, 32))
-        return (*int_to_bits(self.number, 20), *int_to_bits(button, 4), *int_to_bits(self.counter, 32),
-                *int_to_bits(tag, TAG_BITS))
+        return (
+            *int_to_bits(self.number, 20),
+            *int_to_bits(button, 4),
+            *int_to_bits(self.counter, 32),
+            *int_to_bits(tag, TAG_BITS),
+        )
 
 
 @dataclass
@@ -80,8 +84,9 @@ class RollingReceiver:
         if key is None:
             self.why = "unknown remote"
             return None
-        if not hmac.compare_digest(_tag(key, (number, 20), (button, 4), (counter, 32)).to_bytes(4, "big"),
-                                   tag.to_bytes(4, "big")):
+        if not hmac.compare_digest(
+            _tag(key, (number, 20), (button, 4), (counter, 32)).to_bytes(4, "big"), tag.to_bytes(4, "big")
+        ):
             self.why = "wrong check value"
             return None
         last = self.last.get(number, 0)

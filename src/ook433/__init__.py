@@ -5,5 +5,19 @@ from .decoder import TWICE, VOTE, WIDTHS, Decoder, Found, decode
 from .signal import Channel, Remote, receive, transmit
 
 __version__ = "1.0.0"
-__all__ = ["TWICE", "VOTE", "WIDTHS", "Channel", "Decoder", "Found", "Press", "Remote", "decode", "ev1527", "pt2262",
-           "pt2262_symbols", "receive", "transmit"]
+__all__ = [
+    "TWICE",
+    "VOTE",
+    "WIDTHS",
+    "Channel",
+    "Decoder",
+    "Found",
+    "Press",
+    "Remote",
+    "decode",
+    "ev1527",
+    "pt2262",
+    "pt2262_symbols",
+    "receive",
+    "transmit",
+]

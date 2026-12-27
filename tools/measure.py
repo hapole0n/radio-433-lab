@@ -63,8 +63,10 @@ def ask(n: int, rng: np.random.Generator, snr: float, frames: int = 4, clock: fl
             wrong[name] += len(found) - len(hits)
             times[name] += [(f.at - LEAD) / FS * 1000 for f in hits[:1]]
     middle = {m: round(float(np.median(t)), 1) if t else None for m, t in times.items()}
-    return {m: share(right[m], n) | {"wrong_codes_per_1000": round(1000 * wrong[m] / n, 1), "median_ms": middle[m]}
-            for m in MODES}
+    return {
+        m: share(right[m], n) | {"wrong_codes_per_1000": round(1000 * wrong[m] / n, 1), "median_ms": middle[m]}
+        for m in MODES
+    }
 
 
 def level_for(points: dict[float, float], percent: float) -> float | None:
@@ -79,8 +81,10 @@ def level_for(points: dict[float, float], percent: float) -> float | None:
 def noise(n: int, rng: np.random.Generator) -> dict:
     """Decoded presses against noise, for 1, 2 and 4 frames."""
     table = {f"{frames} frames": {str(snr): ask(n, rng, snr, frames) for snr in range(3, 17)} for frames in (1, 2, 4)}
-    needs = {f: {m: level_for({float(s): r[m]["percent"] for s, r in rows.items()}, 95) for m in MODES}
-             for f, rows in table.items()}
+    needs = {
+        f: {m: level_for({float(s): r[m]["percent"] for s, r in rows.items()}, 95) for m in MODES}
+        for f, rows in table.items()
+    }
     return {"presses_per_point": n, "snr_db_for_95_percent": needs, "table": table}
 
 
@@ -94,8 +98,10 @@ def gain(n: int, rng: np.random.Generator) -> dict:
 def clock(n: int, rng: np.random.Generator) -> dict:
     """Speed of the oscillator in the remote, four frames."""
     speeds = (0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.2, 1.4, 1.7, 2.0, 2.5, 3.0, 3.2, 3.4, 3.6)
-    return {"presses_per_point": n,
-            "table": {f"{snr} dB": {str(c): ask(n, rng, snr, 4, c) for c in speeds} for snr in (8, 14)}}
+    return {
+        "presses_per_point": n,
+        "table": {f"{snr} dB": {str(c): ask(n, rng, snr, 4, c) for c in speeds} for snr in (8, 14)},
+    }
 
 
 def two(n: int, rng: np.random.Generator) -> dict:
@@ -112,8 +118,10 @@ def two(n: int, rng: np.random.Generator) -> dict:
                 count[name][0] += a in found
                 count[name][1] += b in found
                 count[name][2] += sum(f not in (a, b) for f in found)
-        table[str(level)] = {m: {"first": share(c[0], n), "second": share(c[1], n),
-                                 "wrong_codes_per_1000": round(1000 * c[2] / n, 1)} for m, c in count.items()}
+        table[str(level)] = {
+            m: {"first": share(c[0], n), "second": share(c[1], n), "wrong_codes_per_1000": round(1000 * c[2] / n, 1)}
+            for m, c in count.items()
+        }
     return {"presses_per_point": n, "snr_db": 20, "table": table}
 
 
@@ -130,9 +138,16 @@ def silence(minutes: int, rng: np.random.Generator) -> dict:
 
 def lesson(n: int, rng: np.random.Generator) -> dict:
     """Three receivers and five questions, see ook433/lesson.py."""
-    return {"trials": n, "snr_db": 14, "accepted": ask_all(n, 14, rng), "airtime_ms": {
-        "fixed": airtime_ms(24), "rolling": airtime_ms(ROLLING_BITS),
-        "challenge": airtime_ms(CHALLENGE_BITS) + airtime_ms(ANSWER_BITS)}}
+    return {
+        "trials": n,
+        "snr_db": 14,
+        "accepted": ask_all(n, 14, rng),
+        "airtime_ms": {
+            "fixed": airtime_ms(24),
+            "rolling": airtime_ms(ROLLING_BITS),
+            "challenge": airtime_ms(CHALLENGE_BITS) + airtime_ms(ANSWER_BITS),
+        },
+    }
 
 
 def scenes(*_) -> dict:
@@ -141,16 +156,28 @@ def scenes(*_) -> dict:
     right = sc.corrected(table)
     days = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(365)]
     hours = {name: np.array([sc.lamp_hours(d, t) for d in days]) for name, t in (("in class", table), ("meant", right))}
-    one = {name: [round(v, 2) for v in sc.lamp_hours(dt.date(2026, 12, 11), t)]
-           for name, t in (("in class", table), ("meant", right))}
-    return {"states": 2 ** len(devices), "all_off_fails": len(sc.all_off_fails(devices, table)),
-            "all_off_fails_corrected": len(sc.all_off_fails(devices, right)),
-            "lamp_hours_dark_and_day_2026_12_11": one,
-            "lamp_hours_dark_and_day_mean_2026": {k: [round(float(x), 2) for x in v.mean(0)] for k, v in hours.items()}}
+    one = {
+        name: [round(v, 2) for v in sc.lamp_hours(dt.date(2026, 12, 11), t)]
+        for name, t in (("in class", table), ("meant", right))
+    }
+    return {
+        "states": 2 ** len(devices),
+        "all_off_fails": len(sc.all_off_fails(devices, table)),
+        "all_off_fails_corrected": len(sc.all_off_fails(devices, right)),
+        "lamp_hours_dark_and_day_2026_12_11": one,
+        "lamp_hours_dark_and_day_mean_2026": {k: [round(float(x), 2) for x in v.mean(0)] for k, v in hours.items()},
+    }
 
 
-PARTS = {"noise": (noise, 2000), "gain": (gain, 1000), "clock": (clock, 500), "two": (two, 1000),
-         "silence": (silence, 120), "lesson": (lesson, 1000), "scenes": (scenes, 0)}
+PARTS = {
+    "noise": (noise, 2000),
+    "gain": (gain, 1000),
+    "clock": (clock, 500),
+    "two": (two, 1000),
+    "silence": (silence, 120),
+    "lesson": (lesson, 1000),
+    "scenes": (scenes, 0),
+}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

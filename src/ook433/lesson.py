@@ -23,8 +23,13 @@ from .security import (
 )
 from .signal import press
 
-QUESTIONS = ("press", "copy at once", "missed, played before the next press", "missed, played after the next press",
-             "one bit changed")
+QUESTIONS = (
+    "press",
+    "copy at once",
+    "missed, played before the next press",
+    "missed, played after the next press",
+    "one bit changed",
+)
 
 
 def hear(samples: np.ndarray, nbits: int) -> tuple[int, ...]:
@@ -54,8 +59,11 @@ def ask_all(trials: int, snr_db: float, rng: np.random.Generator) -> dict[str, d
         ):
             first = sent(remote.press(button))
             missed = [sent(remote.press(button)) for _ in range(2)]
-            answers = [receiver.accept(hear(first, n)), receiver.accept(hear(first, n)),
-                       receiver.accept(hear(missed[0], n))]
+            answers = [
+                receiver.accept(hear(first, n)),
+                receiver.accept(hear(first, n)),
+                receiver.accept(hear(missed[0], n)),
+            ]
             receiver.accept(hear(sent(remote.press(button)), n))
             answers.append(receiver.accept(hear(missed[1], n)))
             answers.append(receiver.accept(hear(sent(_change(remote.press(button), rng)), n)))

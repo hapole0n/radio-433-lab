@@ -31,8 +31,10 @@ def demo(args: argparse.Namespace) -> int:
         return 1
     f = found[0]
     p = Press.from_bits(f.bits)
-    print(f"decoded after {f.at / FS * 1000:.0f} ms from {f.frames} frame(s), T = {f.unit * 1e6 / FS:.0f} us: "
-          f"number {p.number:05x}, key {p.buttons:04b}")
+    print(
+        f"decoded after {f.at / FS * 1000:.0f} ms from {f.frames} frame(s), T = {f.unit * 1e6 / FS:.0f} us: "
+        f"number {p.number:05x}, key {p.buttons:04b}"
+    )
     button = sc.BUTTON_OF_CODE.get(f.bits)
     print("this is " + (f"button {button}" if button else "not a button of this remote"))
     if button:
@@ -43,8 +45,17 @@ def demo(args: argparse.Namespace) -> int:
     return 0
 
 
-SCRIPT = ((0, "button", 1), (5, "button", 2), (10, "button", 3), (15, "button", 6), (20, "button", 7),
-          (25, "button", 5), (30, "tap", "Wp_1min_off"), (100, "tap", "Wp_1min"), (170, "button", 4))
+SCRIPT = (
+    (0, "button", 1),
+    (5, "button", 2),
+    (10, "button", 3),
+    (15, "button", 6),
+    (20, "button", 7),
+    (25, "button", 5),
+    (30, "tap", "Wp_1min_off"),
+    (100, "tap", "Wp_1min"),
+    (170, "button", 4),
+)
 
 
 def scenes(args: argparse.Namespace) -> int:

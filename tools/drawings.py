@@ -70,8 +70,10 @@ def waves(s: Screen, x: int, y: int, phase: float, reach: int, colour=GOLD, step
     r = 6 + phase * step
     while r < reach:
         half = 42
-        points = [(x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(-half, half + 1, 4)]
-        s.d.line([(round(a), round(b)) for a, b in points], fill=colour, width=2 if r < reach * .6 else 1)
+        points = [
+            (x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(-half, half + 1, 4)
+        ]
+        s.d.line([(round(a), round(b)) for a, b in points], fill=colour, width=2 if r < reach * 0.6 else 1)
         r += step
 
 
@@ -83,13 +85,19 @@ def bits(s: Screen, x: int, y: int, values, columns: int = 12, size: int = 18, c
         if i == current:
             s.d.rectangle([b.x + 1, b.y + 1, b.r - 2, b.b - 2], outline=GOLD)
         if v is not None:
-            s.text(b.x + (b.w - s.width(str(v), "monob")) // 2, b.y + (b.h - 13) // 2, str(v), "monob", NAVY if v else BLACK)
+            s.text(
+                b.x + (b.w - s.width(str(v), "monob")) // 2,
+                b.y + (b.h - 13) // 2,
+                str(v),
+                "monob",
+                NAVY if v else BLACK,
+            )
 
 
 def bulb(s: Screen, x: int, y: int, on: bool, colour=(255, 226, 110)) -> None:
     """A bulb of 34 x 52 units, the middle of the glass is at (x, y)."""
     if on:
-        for r, c in ((34, .25), (28, .5), (23, .75)):
+        for r, c in ((34, 0.25), (28, 0.5), (23, 0.75)):
             shade = tuple(round(192 + (v - 192) * c) for v in colour)
             s.d.ellipse([x - r, y - r, x + r, y + r], fill=shade)
     glass = colour if on else (236, 240, 240)
@@ -101,6 +109,8 @@ def bulb(s: Screen, x: int, y: int, on: bool, colour=(255, 226, 110)) -> None:
     for k in (23, 26, 29):
         s.d.line([(x - 7, y + k), (x + 7, y + k)], fill=SHADOW)
     s.d.rectangle([x - 4, y + 32, x + 4, y + 34], fill=BLACK)
-    s.d.line([(x - 5, y + 12), (x - 5, y + 2), (x - 2, y + 5), (x, y + 1), (x + 2, y + 5), (x + 5, y + 2), (x + 5, y + 12)],
-             fill=RED if on else SHADOW)
+    s.d.line(
+        [(x - 5, y + 12), (x - 5, y + 2), (x - 2, y + 5), (x, y + 1), (x + 2, y + 5), (x + 5, y + 2), (x + 5, y + 12)],
+        fill=RED if on else SHADOW,
+    )
     s.d.arc([x - 12, y - 12, x + 12, y + 12], 190, 250, fill=WHITE)

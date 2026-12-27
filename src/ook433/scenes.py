@@ -122,8 +122,9 @@ def sun(day: dt.date, place: tuple[float, float] = LUBLIN) -> tuple[dt.datetime,
             ascension = math.degrees(math.atan2(math.cos(tilt) * math.sin(true), math.cos(true)))
             decl = math.asin(math.sin(tilt) * math.sin(true))
             ahead = (mean - ascension + 180) % 360 - 180  # sun against the clock, in degrees
-            angle = math.acos((math.cos(math.radians(90.833)) - math.sin(phi) * math.sin(decl))
-                              / (math.cos(phi) * math.cos(decl)))
+            angle = math.acos(
+                (math.cos(math.radians(90.833)) - math.sin(phi) * math.sin(decl)) / (math.cos(phi) * math.cos(decl))
+            )
             minutes = 720 - 4 * (lon + ahead - sign * math.degrees(angle))
         out.append((midnight + dt.timedelta(minutes=minutes)).astimezone(WARSAW_TIME))
     return out[0], out[1]

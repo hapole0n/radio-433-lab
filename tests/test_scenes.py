@@ -17,17 +17,20 @@ def on(h):
     return {d for d, s in h.state.items() if s}
 
 
-@pytest.mark.parametrize("button, before, after", [
-    (2, {"dualr2.2", "dualr3.2"}, {"dualr2.1", "dualr3.1"}),
-    (3, {"dualr2.1", "dualr3.1"}, {"dualr2.2", "dualr3.2"}),
-    (4, {"dualr2.1", "dualr3.2", "lamp"}, set()),
-    (5, set(), {"lamp"}),
-    (5, {"lamp"}, set()),
-    (6, set(), {"lamp"}),
-    (6, {"lamp"}, {"lamp"}),
-    (7, {"lamp"}, set()),
-    (8, {"lamp"}, {"lamp"}),
-])
+@pytest.mark.parametrize(
+    "button, before, after",
+    [
+        (2, {"dualr2.2", "dualr3.2"}, {"dualr2.1", "dualr3.1"}),
+        (3, {"dualr2.1", "dualr3.1"}, {"dualr2.2", "dualr3.2"}),
+        (4, {"dualr2.1", "dualr3.2", "lamp"}, set()),
+        (5, set(), {"lamp"}),
+        (5, {"lamp"}, set()),
+        (6, set(), {"lamp"}),
+        (6, {"lamp"}, {"lamp"}),
+        (7, {"lamp"}, set()),
+        (8, {"lamp"}, {"lamp"}),
+    ],
+)
 def test_buttons_do_what_the_report_says(button, before, after):
     h = house(**dict.fromkeys(before, True))
     h.button(button)
@@ -71,13 +74,16 @@ def test_eight_buttons_have_eight_codes_of_two_remotes():
         sc.code_of_button(9)
 
 
-@pytest.mark.parametrize("day, rise, set_", [  # package astral 3.2, for 51.25 N 22.57 E
-    ((2026, 3, 20), "05:33:01", "17:42:18"),
-    ((2026, 6, 21), "04:14:05", "20:48:58"),
-    ((2026, 9, 23), "06:17:30", "18:25:46"),
-    ((2026, 12, 11), "07:24:10", "15:21:30"),
-    ((2026, 12, 21), "07:31:58", "15:23:32"),
-])
+@pytest.mark.parametrize(
+    "day, rise, set_",
+    [  # package astral 3.2, for 51.25 N 22.57 E
+        ((2026, 3, 20), "05:33:01", "17:42:18"),
+        ((2026, 6, 21), "04:14:05", "20:48:58"),
+        ((2026, 9, 23), "06:17:30", "18:25:46"),
+        ((2026, 12, 11), "07:24:10", "15:21:30"),
+        ((2026, 12, 21), "07:31:58", "15:23:32"),
+    ],
+)
 def test_sun_against_another_program(day, rise, set_):
     for ours, theirs in zip(sc.sun(dt.date(*day)), (rise, set_), strict=True):
         other = dt.datetime.combine(dt.date(*day), dt.time.fromisoformat(theirs), sc.WARSAW_TIME)

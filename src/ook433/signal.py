@@ -55,9 +55,7 @@ def _automatic_gain(envelope: np.ndarray, tau: float) -> np.ndarray:
     return envelope / peak
 
 
-def receive(
-    waves: Sequence[tuple[np.ndarray, float, int]], channel: Channel, rng: np.random.Generator
-) -> np.ndarray:
+def receive(waves: Sequence[tuple[np.ndarray, float, int]], channel: Channel, rng: np.random.Generator) -> np.ndarray:
     """Adds transmitters and noise and returns the samples of the converter.
 
     waves: (carrier, level in dB against the wanted remote, first sample) for every transmitter. The frequencies of two
