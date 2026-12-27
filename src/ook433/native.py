@@ -7,6 +7,7 @@ import functools
 import hashlib
 import os
 import shutil
+import stat
 import subprocess
 import tempfile
 from pathlib import Path
@@ -38,14 +39,24 @@ def compiler() -> str | None:
     return next((p for c in (os.environ.get("CC"), "cc", "gcc", "clang") if c and (p := shutil.which(c))), None)
 
 
+def _folder() -> Path:
+    """A scratch folder of this user. If somebody else could write there, a new one is made."""
+    uid = os.getuid() if hasattr(os, "getuid") else 0
+    folder = Path(tempfile.gettempdir()) / f"ook433-{uid}"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    info = folder.lstat()
+    if hasattr(os, "getuid") and (info.st_uid != uid or info.st_mode & 0o022 or stat.S_ISLNK(info.st_mode)):
+        return Path(tempfile.mkdtemp(prefix="ook433-"))
+    return folder
+
+
 @functools.cache
 def _library() -> ctypes.CDLL:
     cc = compiler()
     if not cc:
         raise RuntimeError("no C compiler found, use ook433.decoder instead")
     text = "".join((C_DIR / f).read_text() for f in ("ook433.h", "ook433.c")) + _WRAP
-    folder = Path(tempfile.gettempdir()) / f"ook433-{os.getuid() if hasattr(os, 'getuid') else 0}"
-    folder.mkdir(mode=0o700, exist_ok=True)
+    folder = _folder()
     lib = folder / f"ook433_{hashlib.sha256(text.encode()).hexdigest()[:16]}.so"
     if not lib.exists():
         with tempfile.TemporaryDirectory(dir=folder) as tmp:
