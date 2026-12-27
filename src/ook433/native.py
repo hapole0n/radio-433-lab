@@ -20,10 +20,10 @@ MAX_BITS = 96
 _WRAP = """
 #include "ook433.c"
 /* one row of the result: sample, frames, unit, bits */
-int ook_run(const uint16_t *x, int n, int mode, int nbits, int t_fixed, int32_t *out, int max)
+int ook_run(const uint16_t *x, int n, int mode, int nbits, int32_t *out, int max)
 {
     ook_t d; int i, k, found = 0;
-    ook_init(&d, (uint8_t)mode, (uint8_t)nbits, (uint8_t)t_fixed);
+    ook_init(&d, (uint8_t)mode, (uint8_t)nbits);
     for (i = 0; i < n; i++) if (ook_push(&d, x[i]) && found < max) {
         int32_t *o = out + found++ * (3 + OOK_MAX_BITS);
         o[0] = i + 1; o[1] = d.out_frames; o[2] = d.out_t;
@@ -56,10 +56,10 @@ def _library() -> ctypes.CDLL:
     return ctypes.CDLL(str(lib))
 
 
-def decode(samples: np.ndarray, mode: int = VOTE, nbits: int = 24, t_fixed: int = 0, most: int = 64) -> list[Found]:
+def decode(samples: np.ndarray, mode: int = VOTE, nbits: int = 24, most: int = 64) -> list[Found]:
     """Same call and same answer as ook433.decoder.decode, about a thousand times faster."""
     x = np.ascontiguousarray(samples, np.uint16)
     out = np.zeros((most, 3 + MAX_BITS), np.int32)
-    n = _library().ook_run(x.ctypes.data_as(ctypes.c_void_p), x.size, mode, nbits, t_fixed,
+    n = _library().ook_run(x.ctypes.data_as(ctypes.c_void_p), x.size, mode, nbits,
                            out.ctypes.data_as(ctypes.c_void_p), most)
     return [Found(tuple(int(b) for b in r[3 : 3 + nbits]), int(r[1]), int(r[2]) / 256, int(r[0])) for r in out[:n]]
