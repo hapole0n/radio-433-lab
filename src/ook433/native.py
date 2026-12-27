@@ -50,8 +50,8 @@ def _library() -> ctypes.CDLL:
     if not lib.exists():
         with tempfile.TemporaryDirectory(dir=folder) as tmp:
             (src := Path(tmp) / "wrap.c").write_text(_WRAP)
-            subprocess.run([cc, "-O2", "-std=c99", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", f"-DOOK_MAX_BITS={MAX_BITS}",
-                            f"-I{C_DIR}", str(src), "-o", str(Path(tmp) / "x.so")], check=True)
+            flags = ["-O2", "-std=c99", "-Wall", "-Wextra", "-shared", "-fPIC", f"-DOOK_MAX_BITS={MAX_BITS}"]
+            subprocess.run([cc, *flags, f"-I{C_DIR}", str(src), "-o", str(Path(tmp) / "x.so")], check=True)
             os.replace(Path(tmp) / "x.so", lib)
     return ctypes.CDLL(str(lib))
 

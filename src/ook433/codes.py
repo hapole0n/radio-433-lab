@@ -1,4 +1,4 @@
-"""What the bits of a frame mean: EV1527 (20 bits of number, 4 bits of button) and PT2262 (12 symbols with three states).
+"""What the bits of a frame mean: EV1527 (20 bits of number, 4 bits of key) and PT2262 (12 symbols, three states).
 
 Both chips send the same pulses. A frame begins with a pulse of one unit T and a pause of 31 T. A zero is a pulse of
 1 T and a pause of 3 T, a one is a pulse of 3 T and a pause of 1 T. PT2262 puts two such bits into one symbol.

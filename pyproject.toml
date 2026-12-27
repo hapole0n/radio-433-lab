@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
-dependencies = ["numpy>=2.0"]
+dependencies = ["numpy>=2.0", "tzdata; platform_system == 'Windows'"]
 
 [project.optional-dependencies]
 plots = ["matplotlib>=3.8", "pillow>=10"]
