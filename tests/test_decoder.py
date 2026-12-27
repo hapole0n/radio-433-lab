@@ -114,6 +114,26 @@ def test_the_same_button_again_after_a_pause_is_a_second_press(mode):
     assert bits_of(fast(row([(bits, 4), (bits, 4)], rng, gap=5000), mode)) == [bits, bits]
 
 
+def test_a_spike_in_the_long_pause_does_not_hide_the_frame():
+    rng = np.random.default_rng(21)
+    for mode in (WIDTHS, VOTE):
+        bits = random_code(rng)
+        samples = press(bits, 25, rng, frames=1)
+        samples[700:703] = 200  # the pause lasts from sample 607 to 824
+        assert bits_of(decode(samples, mode)) == [bits]
+
+
+@needs_cc
+def test_c_and_python_agree_on_very_long_pulses_and_pauses():
+    rng = np.random.default_rng(22)
+    lengths = [9000, 30, 70_000, 5, 8191, 66_000, 217, 7]
+    x = np.concatenate([np.full(n, 900 * (i % 2 == 0)) for i, n in enumerate(lengths)] + [press((1, 0) * 12, 20, rng)])
+    x = x.astype(np.uint16)
+    for mode in MODES:
+        assert decode(x, mode) == native.decode(x, mode)
+        assert bits_of(native.decode(x, mode)) == [(1, 0) * 12]
+
+
 def test_two_equal_frames_have_to_belong_to_one_press():
     rng = np.random.default_rng(20)
     bits = random_code(rng)

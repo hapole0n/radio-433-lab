@@ -1,0 +1,719 @@
+{
+ "noise": {
+  "presses_per_point": 40,
+  "snr_db_for_95_percent": {
+   "1 frames": { "widths": 11.33, "twice": null, "vote": 11.33 },
+   "2 frames": { "widths": 9.33, "twice": 11.6, "vote": 8.83 },
+   "4 frames": { "widths": 8.33, "twice": 9.67, "vote": 7.0 }
+  },
+  "table": {
+   "1 frames": {
+    "3": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "4": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "5": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "6": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "7": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 25.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 12.5, "interval": [ 5.46, 26.11 ], "wrong_codes_per_1000": 0.0, "median_ms": 62.2 }
+    },
+    "8": {
+     "widths": { "percent": 12.5, "interval": [ 5.46, 26.11 ], "wrong_codes_per_1000": 25.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 30.0, "interval": [ 18.07, 45.43 ], "wrong_codes_per_1000": 0.0, "median_ms": 68.0 }
+    },
+    "9": {
+     "widths": { "percent": 32.5, "interval": [ 20.08, 47.98 ], "wrong_codes_per_1000": 25.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 35.0, "interval": [ 22.13, 50.49 ], "wrong_codes_per_1000": 0.0, "median_ms": 77.6 }
+    },
+    "10": {
+     "widths": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 0.0, "median_ms": 88.9 }
+    },
+    "11": {
+     "widths": { "percent": 92.5, "interval": [ 80.14, 97.42 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 92.5, "interval": [ 80.14, 97.42 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 }
+    },
+    "12": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 }
+    },
+    "13": {
+     "widths": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 }
+    },
+    "14": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 }
+    },
+    "15": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.5 }
+    },
+    "16": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.5 }
+    }
+   },
+   "2 frames": {
+    "3": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "4": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "5": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 25.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 10.0, "interval": [ 3.96, 23.05 ], "wrong_codes_per_1000": 25.0, "median_ms": 134.4 }
+    },
+    "6": {
+     "widths": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.0 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 32.5, "interval": [ 20.08, 47.98 ], "wrong_codes_per_1000": 0.0, "median_ms": 110.6 }
+    },
+    "7": {
+     "widths": { "percent": 32.5, "interval": [ 20.08, 47.98 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+     "twice": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 },
+     "vote": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 0.0, "median_ms": 110.2 }
+    },
+    "8": {
+     "widths": { "percent": 57.5, "interval": [ 42.19, 71.49 ], "wrong_codes_per_1000": 25.0, "median_ms": 89.2 },
+     "twice": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 82.5, "interval": [ 68.05, 91.25 ], "wrong_codes_per_1000": 0.0, "median_ms": 115.2 }
+    },
+    "9": {
+     "widths": { "percent": 92.5, "interval": [ 80.14, 97.42 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.1 },
+     "twice": { "percent": 40.0, "interval": [ 26.35, 55.4 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 103.7 }
+    },
+    "10": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 50.0, "median_ms": 44.5 },
+     "twice": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "11": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 25.0, "median_ms": 44.5 },
+     "twice": { "percent": 87.5, "interval": [ 73.89, 94.54 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "12": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "13": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "14": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "15": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.6 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "16": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.7 }
+    }
+   },
+   "4 frames": {
+    "3": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 179.4 }
+    },
+    "4": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 224.7 }
+    },
+    "5": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 25.0, "interval": [ 14.19, 40.19 ], "wrong_codes_per_1000": 0.0, "median_ms": 179.4 }
+    },
+    "6": {
+     "widths": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.1 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 60.0, "interval": [ 44.6, 73.65 ], "wrong_codes_per_1000": 25.0, "median_ms": 179.4 }
+    },
+    "7": {
+     "widths": { "percent": 50.0, "interval": [ 35.2, 64.8 ], "wrong_codes_per_1000": 25.0, "median_ms": 89.7 },
+     "twice": { "percent": 12.5, "interval": [ 5.46, 26.11 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.2 },
+     "vote": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.6 }
+    },
+    "8": {
+     "widths": { "percent": 92.5, "interval": [ 80.14, 97.42 ], "wrong_codes_per_1000": 50.0, "median_ms": 89.2 },
+     "twice": { "percent": 52.5, "interval": [ 37.5, 67.06 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.1 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.6 }
+    },
+    "9": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 50.0, "median_ms": 89.2 },
+     "twice": { "percent": 90.0, "interval": [ 76.95, 96.04 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.1 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.5 }
+    },
+    "10": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 45.0 },
+     "twice": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "11": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "12": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "13": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "14": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.7 }
+    },
+    "15": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "16": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    }
+   }
+  }
+ },
+ "gain": {
+  "presses_per_point": 40,
+  "time_constant_ms": 100,
+  "snr_db_for_95_percent": { "widths": 8.82, "twice": 9.78, "vote": 8.0 },
+  "table": {
+   "3": {
+    "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+   },
+   "4": {
+    "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "vote": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 223.9 }
+   },
+   "5": {
+    "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "vote": { "percent": 7.5, "interval": [ 2.58, 19.86 ], "wrong_codes_per_1000": 50.0, "median_ms": 180.3 }
+   },
+   "6": {
+    "widths": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 156.6 },
+    "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+    "vote": { "percent": 45.0, "interval": [ 30.71, 60.17 ], "wrong_codes_per_1000": 0.0, "median_ms": 187.6 }
+   },
+   "7": {
+    "widths": { "percent": 32.5, "interval": [ 20.08, 47.98 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.0 },
+    "twice": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 133.9 },
+    "vote": { "percent": 85.0, "interval": [ 70.93, 92.94 ], "wrong_codes_per_1000": 0.0, "median_ms": 148.2 }
+   },
+   "8": {
+    "widths": { "percent": 72.5, "interval": [ 57.16, 83.89 ], "wrong_codes_per_1000": 25.0, "median_ms": 134.0 },
+    "twice": { "percent": 27.5, "interval": [ 16.11, 42.84 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.5 },
+    "vote": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.5 }
+   },
+   "9": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 75.0, "median_ms": 44.9 },
+    "twice": { "percent": 77.5, "interval": [ 62.5, 87.68 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+   },
+   "10": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 75.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.4 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+   },
+   "11": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+   },
+   "12": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+   },
+   "13": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.7 }
+   },
+   "14": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+   },
+   "15": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.7 }
+   },
+   "16": {
+    "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+    "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.2 },
+    "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.7 }
+   }
+  }
+ },
+ "clock": {
+  "presses_per_point": 40,
+  "table": {
+   "8 dB": {
+    "0.4": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "0.45": {
+     "widths": { "percent": 7.5, "interval": [ 2.58, 19.86 ], "wrong_codes_per_1000": 0.0, "median_ms": 80.5 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 60.0, "interval": [ 44.6, 73.65 ], "wrong_codes_per_1000": 0.0, "median_ms": 99.8 }
+    },
+    "0.5": {
+     "widths": { "percent": 40.0, "interval": [ 26.35, 55.4 ], "wrong_codes_per_1000": 50.0, "median_ms": 67.0 },
+     "twice": { "percent": 12.5, "interval": [ 5.46, 26.11 ], "wrong_codes_per_1000": 0.0, "median_ms": 67.3 },
+     "vote": { "percent": 80.0, "interval": [ 65.24, 89.5 ], "wrong_codes_per_1000": 25.0, "median_ms": 89.8 }
+    },
+    "0.6": {
+     "widths": { "percent": 87.5, "interval": [ 73.89, 94.54 ], "wrong_codes_per_1000": 150.0, "median_ms": 53.9 },
+     "twice": { "percent": 50.0, "interval": [ 35.2, 64.8 ], "wrong_codes_per_1000": 0.0, "median_ms": 80.6 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 107.6 }
+    },
+    "0.7": {
+     "widths": { "percent": 92.5, "interval": [ 80.14, 97.42 ], "wrong_codes_per_1000": 50.0, "median_ms": 62.6 },
+     "twice": { "percent": 60.0, "interval": [ 44.6, 73.65 ], "wrong_codes_per_1000": 0.0, "median_ms": 94.1 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 94.3 }
+    },
+    "0.8": {
+     "widths": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 71.7 },
+     "twice": { "percent": 67.5, "interval": [ 52.02, 79.92 ], "wrong_codes_per_1000": 0.0, "median_ms": 107.6 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 107.7 }
+    },
+    "0.9": {
+     "widths": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 25.0, "median_ms": 80.5 },
+     "twice": { "percent": 57.5, "interval": [ 42.19, 71.49 ], "wrong_codes_per_1000": 0.0, "median_ms": 120.7 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 121.1 }
+    },
+    "1.0": {
+     "widths": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 25.0, "median_ms": 89.4 },
+     "twice": { "percent": 65.0, "interval": [ 49.51, 77.87 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.5 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 134.5 }
+    },
+    "1.2": {
+     "widths": { "percent": 90.0, "interval": [ 76.95, 96.04 ], "wrong_codes_per_1000": 25.0, "median_ms": 107.2 },
+     "twice": { "percent": 67.5, "interval": [ 52.02, 79.92 ], "wrong_codes_per_1000": 0.0, "median_ms": 161.7 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 161.4 }
+    },
+    "1.4": {
+     "widths": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 25.0, "median_ms": 125.0 },
+     "twice": { "percent": 22.5, "interval": [ 12.32, 37.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 187.5 },
+     "vote": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 0.0, "median_ms": 188.3 }
+    },
+    "1.7": {
+     "widths": { "percent": 62.5, "interval": [ 47.03, 75.78 ], "wrong_codes_per_1000": 50.0, "median_ms": 227.2 },
+     "twice": { "percent": 17.5, "interval": [ 8.75, 31.95 ], "wrong_codes_per_1000": 0.0, "median_ms": 228.2 },
+     "vote": { "percent": 95.0, "interval": [ 83.5, 98.62 ], "wrong_codes_per_1000": 0.0, "median_ms": 228.6 }
+    },
+    "2.0": {
+     "widths": { "percent": 30.0, "interval": [ 18.07, 45.43 ], "wrong_codes_per_1000": 75.0, "median_ms": 179.1 },
+     "twice": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 25.0, "median_ms": 268.2 },
+     "vote": { "percent": 82.5, "interval": [ 68.05, 91.25 ], "wrong_codes_per_1000": 0.0, "median_ms": 269.0 }
+    },
+    "2.5": {
+     "widths": { "percent": 30.0, "interval": [ 18.07, 45.43 ], "wrong_codes_per_1000": 0.0, "median_ms": 336.3 },
+     "twice": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 447.9 },
+     "vote": { "percent": 65.0, "interval": [ 49.51, 77.87 ], "wrong_codes_per_1000": 0.0, "median_ms": 336.5 }
+    },
+    "3.0": {
+     "widths": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 269.1 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 27.5, "interval": [ 16.11, 42.84 ], "wrong_codes_per_1000": 0.0, "median_ms": 403.5 }
+    },
+    "3.2": {
+     "widths": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 25.0, "median_ms": 358.0 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 17.5, "interval": [ 8.75, 31.95 ], "wrong_codes_per_1000": 0.0, "median_ms": 430.6 }
+    },
+    "3.4": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 2.5, "interval": [ 0.44, 12.88 ], "wrong_codes_per_1000": 0.0, "median_ms": 609.6 }
+    },
+    "3.6": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    }
+   },
+   "14 dB": {
+    "0.4": {
+     "widths": { "percent": 5.0, "interval": [ 1.38, 16.5 ], "wrong_codes_per_1000": 0.0, "median_ms": 71.8 },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    },
+    "0.45": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 20.1 },
+     "twice": { "percent": 75.0, "interval": [ 59.81, 85.81 ], "wrong_codes_per_1000": 0.0, "median_ms": 40.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 40.5 }
+    },
+    "0.5": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 22.3 },
+     "twice": { "percent": 97.5, "interval": [ 87.12, 99.56 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.8 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.9 }
+    },
+    "0.6": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 26.8 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 53.7 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 53.9 }
+    },
+    "0.7": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 25.0, "median_ms": 31.2 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 62.6 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 62.9 }
+    },
+    "0.8": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 35.6 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 71.5 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 71.8 }
+    },
+    "0.9": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 40.1 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 80.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 80.8 }
+    },
+    "1.0": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 44.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.3 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 89.8 }
+    },
+    "1.2": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 53.4 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 107.2 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 107.6 }
+    },
+    "1.4": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 62.2 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 125.0 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 125.6 }
+    },
+    "1.7": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 75.5 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 151.6 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 152.4 }
+    },
+    "2.0": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 88.8 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 178.4 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 179.3 }
+    },
+    "2.5": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 111.0 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 223.0 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 224.1 }
+    },
+    "3.0": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 133.1 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 267.5 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 269.0 }
+    },
+    "3.2": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 142.1 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 285.7 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 286.8 }
+    },
+    "3.4": {
+     "widths": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 150.8 },
+     "twice": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 303.1 },
+     "vote": { "percent": 100.0, "interval": [ 91.24, 100.0 ], "wrong_codes_per_1000": 0.0, "median_ms": 304.7 }
+    },
+    "3.6": {
+     "widths": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "twice": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null },
+     "vote": { "percent": 0.0, "interval": [ 0.0, 8.76 ], "wrong_codes_per_1000": 0.0, "median_ms": null }
+    }
+   }
+  }
+ },
+ "two": {
+  "presses_per_point": 40,
+  "snr_db": 20,
+  "table": {
+   "-24": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-18": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-15": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 0.0, "interval": [ 0.0, 8.76 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 7.5, "interval": [ 2.58, 19.86 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-12": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 20.0, "interval": [ 10.5, 34.76 ] },
+     "wrong_codes_per_1000": 25.0
+    },
+    "twice": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 2.5, "interval": [ 0.44, 12.88 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 35.0, "interval": [ 22.13, 50.49 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-9": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 50.0, "interval": [ 35.2, 64.8 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 17.5, "interval": [ 8.75, 31.95 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 47.5, "interval": [ 32.94, 62.5 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-6": {
+    "widths": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 75.0, "interval": [ 59.81, 85.81 ] },
+     "wrong_codes_per_1000": 100.0
+    },
+    "twice": {
+     "first": { "percent": 87.5, "interval": [ 73.89, 94.54 ] },
+     "second": { "percent": 42.5, "interval": [ 28.51, 57.81 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "second": { "percent": 72.5, "interval": [ 57.16, 83.89 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "-3": {
+    "widths": {
+     "first": { "percent": 82.5, "interval": [ 68.05, 91.25 ] },
+     "second": { "percent": 70.0, "interval": [ 54.57, 81.93 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 52.5, "interval": [ 37.5, 67.06 ] },
+     "second": { "percent": 47.5, "interval": [ 32.94, 62.5 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 92.5, "interval": [ 80.14, 97.42 ] },
+     "second": { "percent": 60.0, "interval": [ 44.6, 73.65 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "0": {
+    "widths": {
+     "first": { "percent": 70.0, "interval": [ 54.57, 81.93 ] },
+     "second": { "percent": 75.0, "interval": [ 59.81, 85.81 ] },
+     "wrong_codes_per_1000": 25.0
+    },
+    "twice": {
+     "first": { "percent": 47.5, "interval": [ 32.94, 62.5 ] },
+     "second": { "percent": 45.0, "interval": [ 30.71, 60.17 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 77.5, "interval": [ 62.5, 87.68 ] },
+     "second": { "percent": 67.5, "interval": [ 52.02, 79.92 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "3": {
+    "widths": {
+     "first": { "percent": 85.0, "interval": [ 70.93, 92.94 ] },
+     "second": { "percent": 87.5, "interval": [ 73.89, 94.54 ] },
+     "wrong_codes_per_1000": 100.0
+    },
+    "twice": {
+     "first": { "percent": 57.5, "interval": [ 42.19, 71.49 ] },
+     "second": { "percent": 60.0, "interval": [ 44.6, 73.65 ] },
+     "wrong_codes_per_1000": 25.0
+    },
+    "vote": {
+     "first": { "percent": 75.0, "interval": [ 59.81, 85.81 ] },
+     "second": { "percent": 77.5, "interval": [ 62.5, 87.68 ] },
+     "wrong_codes_per_1000": 25.0
+    }
+   },
+   "6": {
+    "widths": {
+     "first": { "percent": 72.5, "interval": [ 57.16, 83.89 ] },
+     "second": { "percent": 97.5, "interval": [ 87.12, 99.56 ] },
+     "wrong_codes_per_1000": 300.0
+    },
+    "twice": {
+     "first": { "percent": 55.0, "interval": [ 39.83, 69.29 ] },
+     "second": { "percent": 80.0, "interval": [ 65.24, 89.5 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 70.0, "interval": [ 54.57, 81.93 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 25.0
+    }
+   },
+   "9": {
+    "widths": {
+     "first": { "percent": 77.5, "interval": [ 62.5, 87.68 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 60.0, "interval": [ 44.6, 73.65 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 77.5, "interval": [ 62.5, 87.68 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 0.0
+    }
+   },
+   "12": {
+    "widths": {
+     "first": { "percent": 75.0, "interval": [ 59.81, 85.81 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "twice": {
+     "first": { "percent": 60.0, "interval": [ 44.6, 73.65 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 0.0
+    },
+    "vote": {
+     "first": { "percent": 72.5, "interval": [ 57.16, 83.89 ] },
+     "second": { "percent": 100.0, "interval": [ 91.24, 100.0 ] },
+     "wrong_codes_per_1000": 25.0
+    }
+   }
+  }
+ },
+ "silence": {
+  "minutes": 40,
+  "false_presses": {
+   "widths": { "fixed gain": 0, "automatic gain": 0 },
+   "twice": { "fixed gain": 0, "automatic gain": 0 },
+   "vote": { "fixed gain": 0, "automatic gain": 0 }
+  }
+ },
+ "lesson": {
+  "trials": 40,
+  "snr_db": 14,
+  "accepted": {
+   "fixed": { "press": 40, "copy at once": 40, "missed, played before the next press": 40, "missed, played after the next press": 40, "one bit changed": 5 },
+   "rolling": { "press": 40, "copy at once": 0, "missed, played before the next press": 40, "missed, played after the next press": 0, "one bit changed": 0 },
+   "challenge": { "press": 40, "copy at once": 0, "missed, played before the next press": 0, "missed, played after the next press": 0, "one bit changed": 0 }
+  },
+  "airtime_ms": { "fixed": 44.8, "rolling": 134.4, "challenge": 190.39999999999998 }
+ },
+ "scenes": {
+  "states": 64,
+  "all_off_fails": 32,
+  "all_off_fails_corrected": 0,
+  "lamp_hours_dark_and_day_2026_12_11": { "in class": [ 0.5, 7.45 ], "meant": [ 15.05, 0.0 ] },
+  "lamp_hours_dark_and_day_mean_2026": { "in class": [ 0.5, 11.77 ], "meant": [ 10.73, 0.0 ] }
+ }
+}

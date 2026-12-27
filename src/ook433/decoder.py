@@ -30,7 +30,7 @@ class Decoder:
         self.mode, self.nbits = mode, nbits
         self.last = [0, 0, 0, 0]
         self.li = self.level = self.hi = self.lo = 0
-        self.run = self.high = self.now = 0
+        self.run = self.high = self.pulse = self.pause = self.now = 0
         self.busy = self.fly = self.gap = self.sent = False
         self.t = self.pos = self.cell = self.checks = 0
         self.head = self.mid = self.tail = 0
@@ -63,7 +63,7 @@ class Decoder:
 
     def _pulse(self, h: int, low: int) -> Found | None:
         """A pulse begins. Before it came a pulse of h samples and a pause of low samples."""
-        found, t = None, self._sync_unit(h, low)
+        found, t = None, self._pause_ends(h, low)
         if self.mode != VOTE:
             if t:
                 self.t = t
@@ -78,6 +78,14 @@ class Decoder:
                 self.t, self.pos = t, 0
                 self._start_frame(False)
         return found
+
+    def _pause_ends(self, h: int, low: int) -> int:
+        if h < 1000 and h * 8 <= self.pause and h * 8 <= low and self.pause < 1000:  # the pulse was a spike of noise
+            self.pause += h + low
+            if t := self._sync_unit(self.pulse, self.pause):
+                return t
+        self.pulse, self.pause = h, low
+        return self._sync_unit(h, low)
 
     @staticmethod
     def _sync_unit(h: int, low: int) -> int:

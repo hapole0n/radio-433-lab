@@ -22,6 +22,7 @@ typedef struct {
     uint8_t li, level;
     int32_t hi, lo; /* level of the pulses and of the floor, 1/256 of a count */
     uint16_t run, high; /* length of this run and of the last pulse */
+    uint16_t pulse, pause; /* the last pulse and pause without spikes */
     uint32_t now;
     /* the frame that is being read */
     uint8_t busy, fly, gap; /* fly: started by the clock and not by a pause that was seen */

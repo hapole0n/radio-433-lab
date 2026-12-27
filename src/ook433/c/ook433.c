@@ -74,6 +74,21 @@ static uint16_t sync_unit(uint16_t h, uint16_t l)
     return (uint16_t)t;
 }
 
+/* Looks for the pause before a frame. A pulse much shorter than the pauses on both sides of it is a spike of noise,
+ * and the pause goes on behind it. */
+static uint16_t pause_ends(ook_t *d, uint16_t h, uint16_t l)
+{
+    uint16_t t;
+    if (h < 1000 && h * 8u <= d->pause && h * 8u <= l && d->pause < 1000) {
+        d->pause += h + l;
+        t = sync_unit(d->pulse, d->pause);
+        if (t) return t;
+    }
+    d->pulse = h;
+    d->pause = l;
+    return sync_unit(h, l);
+}
+
 /* WIDTHS and TWICE: one pulse and one pause. `open` means that the pause still goes on. */
 static uint8_t widths_pair(ook_t *d, uint16_t h, uint16_t l, uint8_t open)
 {
@@ -168,7 +183,7 @@ uint8_t ook_push(ook_t *d, uint16_t x)
         d->high = d->run;
         d->run = 0;
     } else if (!d->level && v > mid + hyst) {
-        uint16_t h = d->high, l = d->run, t = sync_unit(h, l);
+        uint16_t h = d->high, l = d->run, t = pause_ends(d, h, l);
         d->level = rise = 1;
         d->run = 0;
         if (d->mode != OOK_VOTE) {
