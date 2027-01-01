@@ -52,9 +52,8 @@ wzmocnienie, jak to zwykle robią proste moduły, głosowanie potrzebuje 7,9 dB.
   pozostaje wolna. Kod, którego nikt nie wysłał, wyszedł najwyżej w 22 przypadkach na 1000, a przy pierwszej
   dobrej ramce nawet w 215.
 - **Zły zegar.** Zegar takich pilotów zwykle ustala rezystor i nie jest on dokładny. Dekoder mierzy jednostkę T przed
-  każdą ramką, więc przy 14 dB
-  radzi sobie z impulsami o długości od 0,45 do 3,4 wartości nominalnej. Granice wynikają z zakresu, który przeszukuje: od
-  150 do 1200 us.
+  każdą ramką, więc przy 14 dB radzi sobie z impulsami o długości od 0,45 do 3,4 wartości nominalnej. Granice wynikają
+  z zakresu, który przeszukuje: od 150 do 1200 us.
 
 Wersja w C działa też na układzie ATmega328P symulowanym przez simavr. Zajmuje 4672 B pamięci programu i 281 B pamięci
 RAM, a przy 16 MHz potrzebuje 76% czasu procesora. Dała tę samą odpowiedź co Python dla 24 z 24 sygnałów.
