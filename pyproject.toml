@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]  # the first one that takes the licence as a plain word
 build-backend = "setuptools.build_meta"
 
 [project]
