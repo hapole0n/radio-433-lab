@@ -140,11 +140,14 @@ ramek. Jeżeli któryś bit zbierze mniej niż ćwierć średniej, dekoder nie p
 |---|---|---|
 | Sceny zależne od słońca miały zamienione warunki | zrzuty ekranu w sprawozdaniu | `scenes.toml` ma obie wersje, a test liczy godziny świecenia |
 | „Wyłącz wszystko” zostawiało włączoną żarówkę | sprawdzenie wszystkich 64 stanów | żarówka przejmuje stan przekaźnika, zamiast się przełączać |
-| Pierwsza ramka po ciszy ginęła mniej więcej w co trzecim silnym naciśnięciu | przy jednej ramce wynik wynosił od 61 do 71% | T wynika z samej pauzy, bo impuls przed nią często zlewał się z szumem |
-| Jeden skok szumu w długiej pauzie zasłaniał całą ramkę | długie impulsy wypadały gorzej niż krótkie | impuls dużo krótszy od sąsiednich pauz jest pomijany |
-| Drugi pilot zaraz po pierwszym często nie był słyszany | brakowało 41% drugich naciśnięć | po każdej odpowiedzi głosowanie zaczyna się od nowa |
-| Głośniejszy pilot wpisywał swoje bity w ramkę pierwszego | 64 błędne kody na 600 prób | jeden głos na ramkę, ramki z ciszą w środku odpadają: 14 na 600 |
+| Pierwsza ramka po ciszy często ginęła, także przy silnym sygnale | jedna ramka przy 14 do 24 dB: odczytane od 74 do 76%, commit 7817c99 | T wynika z samej pauzy, bo impuls przed nią często zlewał się z szumem: teraz 100% |
+| Jeden skok szumu w długiej pauzie zasłaniał całą ramkę | impulsy trzy razy dłuższe przy 8 dB: odczytane 23%, commit 3096cd1 | impuls dużo krótszy od sąsiednich pauz jest pomijany: teraz 94% |
+| Drugi pilot zaraz po pierwszym nie był słyszany | po przerwie do 1 ms odczytane 0 z 300 drugich naciśnięć, commit 7817c99 | po każdej odpowiedzi głosowanie zaczyna się od nowa: 300 z 300 |
+| Głośniejszy pilot wpisywał swoje bity w ramkę pierwszego | o 12 dB głośniejszy, sześć serii: od 41 do 66 błędnych kodów na 600 prób, commit 21c5092 | jeden głos na ramkę, ramki z ciszą w środku odpadają: od 7 do 11 na 600. Tracą na tym słabe naciśnięcia: przy 6 dB teraz odczytane 82%, wcześniej 86% |
 | Na zajęciach połączenie z urządzeniami ciągle się zrywało | polecenia działały z opóźnieniem albo wcale | przyczyny nie znamy, pomógł inny punkt dostępu |
+
+Wiersze z numerem commitu mierzy `python tools/before.py`. Skrypt wyjmuje stary dekoder z tego commitu i podaje mu te
+same sygnały co obecnemu.
 
 ## Uruchomienie
 

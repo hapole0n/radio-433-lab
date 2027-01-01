@@ -136,11 +136,14 @@ with less than a quarter of the average vote, the decoder says nothing.
 |---|---|---|
 | The scenes of the sun had swapped conditions | screenshots in the report | `scenes.toml` keeps both versions, a test counts the hours |
 | "Everything off" left the lamp on | found by trying all 64 states | the lamp takes the state of the relay instead of switching |
-| The first frame after silence was lost in about every third strong press | presses with one frame stayed at 61 to 71% | T comes from the pause alone, the pulse before it was often glued to noise |
-| One spike of noise in the long pause hid the whole frame | long pulses were worse than short ones | a pulse much shorter than the pauses around it is ignored |
-| A second remote right after the first one was often not heard | 41% of the second presses missing | the vote starts again after every answer |
-| A louder remote wrote its bits into the frame of the first one | 64 wrong codes in 600 presses | one vote per frame, frames with silence inside are dropped: 14 in 600 |
+| The first frame after silence was often lost, also with a strong signal | one frame at 14 to 24 dB: 74 to 76% decoded, commit 7817c99 | T comes from the pause alone, the pulse before it was often glued to noise: now 100% |
+| One spike of noise in the long pause hid the whole frame | pulses three times as long at 8 dB: 23% decoded, commit 3096cd1 | a pulse much shorter than the pauses around it is ignored: now 94% |
+| A second remote right after the first one was not heard | 0 of 300 second presses decoded after a pause of up to 1 ms, commit 7817c99 | the vote starts again after every answer: 300 of 300 |
+| A louder remote wrote its bits into the frame of the first one | 12 dB louder, six runs: 41 to 66 wrong codes in 600 presses, commit 21c5092 | one vote per frame, frames with silence inside are dropped: 7 to 11 in 600. It costs weak presses: at 6 dB now 82% are decoded, before 86% |
 | The connection to the devices kept breaking in class | commands came late or not at all | we do not know the reason, another access point made it better |
+
+The rows with a commit are measured by `python tools/before.py`. It takes the old decoder out of that commit and gives it
+the same signals as the present one.
 
 ## Run it
 

@@ -165,7 +165,7 @@ def test_a_stronger_remote_in_the_middle_of_a_frame_rarely_makes_a_wrong_code():
         wave_a, wave_b = (transmit(Remote(c, 4, rng.uniform(0.8, 1.2)), rng) for c in (a, b))
         x = receive([(wave_a, 0.0, 0), (wave_b, 12.0, int(rng.integers(wave_a.size)))], Channel(20), rng)
         wrong += sum(f not in (a, b) for f in bits_of(fast(x)))
-    assert wrong <= 10  # about 2 in 100, it was 11 in 100 while a loud frame could outvote the others
+    assert wrong <= 10  # 1 to 2 in 100, it was 7 to 11 in 100 while a loud frame could outvote the others
 
 
 @needs_cc

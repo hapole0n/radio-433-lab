@@ -52,6 +52,54 @@ def test_rows_of_the_tables(file, column, row):
         assert abs(value - expected) <= 0.5001 * digit, line
 
 
+def mistakes():
+    """Rows about older versions: how they begin in both languages, the commit, every number that has to be there."""
+    one, spike, second, loud = (
+        R["before"][name]
+        for name in (
+            "one frame after silence",
+            "noise in the long pause",
+            "second remote right after the first",
+            "louder remote",
+        )
+    )
+    levels = [int(k.split()[0]) for k in one["table"]]
+    frame = {v: [round(r[v]["percent"]) for r in one["table"].values()] for v in ("before", "now")}
+    long = [round(spike["length_of_a_pulse"]["3.0"][v]["percent"]) for v in ("before", "now")]
+    n, pauses = second["presses_per_point"], second["decoded_after_a_pause_of"]
+    longest = max(float(k.split()[0]) for k, v in pauses.items() if v["before"] == 0)
+    runs, m = loud["wrong_codes_in_six_runs"], loud["presses_per_run"]
+    weak = [round(loud["one_weak_remote_3000_presses"]["6 dB"][v]["percent"]) for v in ("before", "now")]
+    return [
+        (
+            "The first frame after",
+            "Pierwsza ramka po",
+            one,
+            [levels[0], levels[-1], *span(frame["before"]), min(frame["now"])],
+        ),
+        ("One spike of noise", "Jeden skok szumu", spike, [spike["snr_db"], *long]),
+        (
+            "A second remote right",
+            "Drugi pilot zaraz",
+            second,
+            [longest, 0, n, min(v["now"] for v in pauses.values()), n],
+        ),
+        ("A louder remote", "Głośniejszy pilot", loud, [12, *span(runs["before"]), m, *span(runs["now"]), m, 6, *weak]),
+    ]
+
+
+def span(values):
+    return min(values), max(values)
+
+
+@pytest.mark.parametrize("file, column", [("README.md", 0), ("README.pl.md", 1)])
+def test_rows_about_older_versions(file, column):
+    for row in mistakes():
+        line = next(x for x in readme(file).splitlines() if x.startswith("| " + row[column]))
+        assert f"commit {row[2]['commit']} " in line
+        assert sorted(map(int, re.findall(r"\b\d+\b", line))) == sorted(row[3]), line
+
+
 @pytest.mark.parametrize("file", ["README.md", "README.pl.md"])
 def test_first_paragraph(file):
     first = " ".join(readme(file).split("](docs/assets/stand.webp)")[0].split()).replace(",", ".")

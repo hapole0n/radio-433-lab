@@ -727,5 +727,81 @@
   "signals": 24,
   "same_answer_as_python": 24,
   "presses_found": 22
+ },
+ "before": {
+  "one frame after silence": {
+   "commit": "7817c99",
+   "presses_per_point": 1000,
+   "table": {
+    "14 dB": {
+     "before": { "percent": 76.3, "interval": [ 73.57, 78.83 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    },
+    "16 dB": {
+     "before": { "percent": 73.9, "interval": [ 71.09, 76.53 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    },
+    "18 dB": {
+     "before": { "percent": 75.1, "interval": [ 72.33, 77.68 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    },
+    "20 dB": {
+     "before": { "percent": 74.3, "interval": [ 71.5, 76.91 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    },
+    "22 dB": {
+     "before": { "percent": 75.4, "interval": [ 72.64, 77.97 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    },
+    "24 dB": {
+     "before": { "percent": 73.8, "interval": [ 70.99, 76.43 ] },
+     "now": { "percent": 100.0, "interval": [ 99.62, 100.0 ] }
+    }
+   }
+  },
+  "noise in the long pause": {
+   "commit": "3096cd1",
+   "snr_db": 8,
+   "presses_per_point": 1000,
+   "length_of_a_pulse": {
+    "1.0": {
+     "before": { "percent": 99.4, "interval": [ 98.7, 99.72 ] },
+     "now": { "percent": 99.7, "interval": [ 99.12, 99.9 ] }
+    },
+    "3.0": {
+     "before": { "percent": 22.8, "interval": [ 20.31, 25.5 ] },
+     "now": { "percent": 93.8, "interval": [ 92.13, 95.13 ] }
+    }
+   }
+  },
+  "second remote right after the first": {
+   "commit": "7817c99",
+   "snr_db": 20,
+   "presses_per_point": 300,
+   "decoded_after_a_pause_of": {
+    "0 ms": { "before": 0, "now": 300 },
+    "0.5 ms": { "before": 0, "now": 300 },
+    "1 ms": { "before": 0, "now": 300 },
+    "2 ms": { "before": 300, "now": 300 },
+    "5 ms": { "before": 300, "now": 300 }
+   }
+  },
+  "louder remote": {
+   "commit": "21c5092",
+   "snr_db": 20,
+   "second_remote_louder_by_db": 12,
+   "presses_per_run": 600,
+   "wrong_codes_in_six_runs": { "before": [ 56, 66, 53, 41, 55, 66 ], "now": [ 11, 8, 8, 7, 9, 11 ] },
+   "one_weak_remote_3000_presses": {
+    "6 dB": {
+     "before": { "percent": 86.33, "interval": [ 85.06, 87.52 ] },
+     "now": { "percent": 82.2, "interval": [ 80.79, 83.53 ] }
+    },
+    "8 dB, pulses half as long": {
+     "before": { "percent": 79.73, "interval": [ 78.26, 81.13 ] },
+     "now": { "percent": 72.9, "interval": [ 71.28, 74.46 ] }
+    }
+   }
+  }
  }
 }
