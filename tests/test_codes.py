@@ -4,7 +4,7 @@ from ook433.codes import FRAME_UNITS, Press, bits_to_int, ev1527, int_to_bits, p
 
 
 def test_public_example_of_a_pt2262_word():
-    # the example in the README of the library rc-switch: the same word as a number, as bits and as symbols
+    # a public example of the library rc-switch: the same word as a number, as bits and as symbols
     bits = pt2262("00000FFF0F0F")
     assert "".join(map(str, bits)) == "000000000001010100010001"
     assert bits_to_int(bits) == 5393
