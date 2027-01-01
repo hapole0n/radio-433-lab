@@ -3,7 +3,7 @@
 Three pairs of a remote and a receiver:
 fixed      24 bits, always the same: number and key
 rolling    number, key, counter and a check value (HMAC-SHA256 cut to 32 bits), only a newer counter is accepted
-challenge  the receiver asks with a random number, the answer is good for this question and a quarter of a second
+challenge  the receiver asks with a random number and accepts one answer within a quarter of a second after it
 
 The rolling frame is made up for this lesson, it is not the format of any product.
 """
@@ -112,7 +112,7 @@ class ChallengeRemote:
 
 @dataclass
 class ChallengeReceiver:
-    """Asks first. One question allows one answer and gets old after `limit` seconds."""
+    """Asks first. One question allows one answer, at most `limit` seconds after the end of the question."""
 
     keys: dict[int, bytes]
     limit: float = 0.25
@@ -121,10 +121,12 @@ class ChallengeReceiver:
     asked: float = 0.0
 
     def ask(self, now: float) -> int:
+        """A new question. `now` is the time at which it ends, in seconds."""
         self.question, self.asked = self.random(), now
         return self.question
 
     def accept(self, bits: tuple[int, ...], now: float) -> int | None:
+        """The button, if this is the answer to the last question. `now` is the time at which it was decoded."""
         question, self.question = self.question, None
         if question is None or len(bits) != ANSWER_BITS or not 0 <= now - self.asked <= self.limit:
             return None

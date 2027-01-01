@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from ook433.cli import main
@@ -16,7 +18,10 @@ def test_demo_without_a_usable_signal(capsys):
 
 def test_scenes_show_the_mistake_and_the_repair(capsys):
     assert main(["scenes"]) == 0
-    assert "still on: lamp" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "still on: lamp" in out
+    assert re.search(r"button 6 +no change", out)  # the lamp was on already
+    assert len(re.findall(r"tap Wp_1min\S* +nothing yet", out)) == 2  # both of them wait for a minute
     assert main(["scenes", "--corrected"]) == 0
     assert "still on: nothing" in capsys.readouterr().out
 

@@ -28,6 +28,7 @@ from ook433 import VOTE, WIDTHS, Channel, Decoder, Remote, receive, transmit  # 
 from ook433 import scenes as sc  # noqa: E402
 from ook433.codes import bits_to_int, int_to_bits, pulses  # noqa: E402
 from ook433.security import (  # noqa: E402
+    ANSWER_BITS,
     CHALLENGE_BITS,
     ChallengeReceiver,
     ChallengeRemote,
@@ -314,7 +315,7 @@ def replay() -> tuple[list[np.ndarray], int]:
         good = [
             fixed_receiver.accept(sent[0]),
             rolling_receiver.accept(sent[1]),
-            asking_receiver.accept(sent[2], n + 0.2),
+            asking_receiver.accept(sent[2], n + airtime_ms(ANSWER_BITS) / 1000),
         ]
         why = [
             "accepted, it is the right code",

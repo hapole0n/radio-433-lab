@@ -1,10 +1,13 @@
+import math
+
 import numpy as np
 import pytest
 
 from ook433.codes import bits_to_int, int_to_bits
-from ook433.lesson import QUESTIONS, ask_all
+from ook433.lesson import QUESTIONS, ask_all, hear
 from ook433.security import (
     ANSWER_BITS,
+    CHALLENGE_BITS,
     ROLLING_BITS,
     ChallengeReceiver,
     ChallengeRemote,
@@ -14,6 +17,7 @@ from ook433.security import (
     RollingRemote,
     airtime_ms,
 )
+from ook433.signal import press
 
 NUMBER, KEY = 0x5A3C1, b"\x0b" * 16
 
@@ -84,6 +88,15 @@ def test_challenge_allows_one_answer_in_time():
     receiver.ask(now=30.0)
     assert receiver.accept(answer, now=30.1) is None
     assert receiver.accept(remote.answer(8, 0), now=30.1) is None
+
+
+def test_the_limit_fits_the_decoder_only_from_the_end_of_the_question():
+    answer = ChallengeRemote(NUMBER, KEY).answer(8, 1)
+    bits, late = hear(press(answer, 14, np.random.default_rng(7)), ANSWER_BITS)
+    assert bits == answer
+    assert late == pytest.approx(2 * airtime_ms(ANSWER_BITS) / 1000, abs=0.002)  # the vote waits for two frames
+    assert late < ChallengeReceiver({}).limit < airtime_ms(CHALLENGE_BITS) / 1000 + late
+    assert hear(np.zeros(3000, np.uint16), ANSWER_BITS) == ((), math.inf)
 
 
 def test_random_check_values_are_refused():

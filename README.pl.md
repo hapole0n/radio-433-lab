@@ -80,8 +80,8 @@ Co pomaga, po kolei:
 1. **Licznik i podpis.** Pilot liczy naciśnięcia i podpisuje numer, przycisk i licznik tajnym kluczem (HMAC-SHA256,
    32 bity). Odbiornik przyjmuje tylko nowszy licznik. Wiadomość, której nie usłyszał, zachowuje ważność do następnego
    naciśnięcia, co widać w trzecim wierszu.
-2. **Najpierw pytanie.** Odbiornik wysyła losową liczbę i przyjmuje jedną odpowiedź w ciągu ćwierć sekundy. Stare
-   wiadomości nic nie dają. Obie strony muszą jednak nadawać i odbierać, więc pilot kosztuje więcej.
+2. **Najpierw pytanie.** Odbiornik wysyła losową liczbę i przyjmuje jedną odpowiedź w ciągu ćwierć sekundy po pytaniu.
+   Stare wiadomości nic nie dają. Obie strony muszą jednak nadawać i odbierać, więc pilot kosztuje więcej.
 3. **Żadnych drzwi, bram ani alarmów na stałym kodzie.** Do żarówki wystarczy: w najgorszym razie zrobi się jasno.
 
 Ramka z licznikiem jest wymyślona na potrzeby tej lekcji i nie odpowiada formatowi żadnego produktu. W repozytorium nie ma

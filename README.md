@@ -78,8 +78,8 @@ What helps, in this order:
 1. **A counter and a check value.** The remote counts its presses and signs number, button and counter with a secret key
    (HMAC-SHA256, 32 bits). The receiver takes only a newer counter. A message that it did not hear stays good until the
    next press, as the third row shows.
-2. **A question first.** The receiver sends a random number and accepts one answer within a quarter of a second. Old
-   messages are worthless. Both sides have to send and receive, and the remote costs more.
+2. **A question first.** The receiver sends a random number and accepts one answer within a quarter of a second after
+   it. Old messages are worthless. Both sides have to send and receive, and the remote costs more.
 3. **No door, gate or alarm on a fixed code.** For a lamp it is fine: the worst that happens is light.
 
 The frame with the counter is made up for this lesson and is not the format of a product. The repository has no program

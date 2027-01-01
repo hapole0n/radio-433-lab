@@ -71,7 +71,7 @@ def scenes(args: argparse.Namespace) -> int:
             print(f"{t:4.0f} s  {name:18} {device} {'on' if on else 'off'}")
         shown = len(house.log)
         if kind == "button":
-            button = sc.BUTTON_OF_CODE.get(hear(press(sc.code_of_button(what), args.snr, rng), 24))
+            button = sc.BUTTON_OF_CODE.get(hear(press(sc.code_of_button(what), args.snr, rng), 24)[0])
             if button is None:
                 print(f"{at:4.0f} s  button {what} was not heard")
                 continue
@@ -79,7 +79,8 @@ def scenes(args: argparse.Namespace) -> int:
         else:
             house.tap(what)
         result = ", ".join(f"{d} {'on' if on else 'off'}" for _, _, d, on in house.log[shown:])
-        print(f"{at:4.0f} s  {kind} {what!s:{17 - len(kind)}} {result or 'nothing yet'}")
+        nothing = "no change" if kind == "button" else "nothing yet"  # the taps of this script wait for a minute
+        print(f"{at:4.0f} s  {kind} {what!s:{17 - len(kind)}} {result or nothing}")
     left = [d for d, on in house.state.items() if on]
     print(f"after button 4 (all off) still on: {', '.join(left) or 'nothing'}")
     day = dt.date(2026, 12, 11)
