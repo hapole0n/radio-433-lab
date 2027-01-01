@@ -92,7 +92,7 @@ def main(presses: int) -> dict:
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--presses", type=int, default=4, help="signals for each of the three ways to decode")
+    p.add_argument("--presses", type=int, default=8, help="signals for each of the three ways to decode")
     p.add_argument("--save", type=Path, help="write the result into this results.json under the name avr")
     args = p.parse_args()
     r = main(args.presses)
