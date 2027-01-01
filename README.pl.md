@@ -161,7 +161,7 @@ pip install -e ".[dev]"
 ook433 demo --button 6          # jedno naciśnięcie: impulsy, bity, scena
 ook433 scenes                   # sceny z zajęć w stałej kolejności
 ook433 lesson                   # kopie naciśnięcia i trzy odbiorniki
-pytest                          # testy: 148
+pytest                          # testy: 153
 ```
 
 Szybki dekoder potrzebuje kompilatora C (`cc`, `gcc` albo `clang`) i buduje się przy pierwszym użyciu. Bez kompilatora

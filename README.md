@@ -160,7 +160,7 @@ pip install -e ".[dev]"
 ook433 demo --button 6          # one press: pulses, bits, scene
 ook433 scenes                   # the scenes from class in a fixed order
 ook433 lesson                   # copies of a press against three receivers
-pytest                          # 148 tests
+pytest                          # 153 tests
 ```
 
 The fast decoder needs a C compiler (`cc`, `gcc` or `clang`) and is built at the first call. Without one the Python
