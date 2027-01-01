@@ -73,8 +73,8 @@ def others() -> None:
     table = R["two"]["table"]
     band(a, table, lambda v: v["vote"]["first"], NAVY, "remote A, frames vote")
     band(a, table, lambda v: v["vote"]["second"], NAVY, "remote B, frames vote", ls="--")
-    band(a, table, lambda v: v["widths"]["first"], "#c47622", "remote A, single pulses")
-    band(a, table, lambda v: v["widths"]["second"], "#c47622", "remote B, single pulses", ls="--")
+    band(a, table, lambda v: v["widths"]["first"], "#c47622", "remote A, first good frame")
+    band(a, table, lambda v: v["widths"]["second"], "#c47622", "remote B, first good frame", ls="--")
     a.set(
         title="Two remotes at once: B starts while A is sending",
         xlabel="level of B against A, dB",
@@ -89,21 +89,21 @@ def others() -> None:
                 R["clock"]["table"][snr],
                 lambda v, m=m: v[m],
                 COLOURS[m],
-                f"{'frames vote' if m == 'vote' else 'single pulses'}, {snr}",
+                f"{'frames vote' if m == 'vote' else 'first good frame'}, {snr}",
                 ls=style,
             )
     b.set(
         title="A slow or fast oscillator in the remote",
         xlabel="length of a pulse, 1 = 350 us (short pulses at the left)",
     )
-    b.legend(loc="lower center", fontsize=9)
+    b.legend(loc="lower center", bbox_to_anchor=(0.43, 0), fontsize=9)
     okno(
         fig,
         ASSETS / "others.png",
         "two remotes, wrong clock.csv",
         "chart",
         status=[
-            f"{R['two']['presses_per_point']} and {R['clock']['presses_per_point']} presses per point",
+            f"{R['two']['presses_per_point']} and {R['clock']['presses_per_point']} simulated presses per point",
             "bands: 95% intervals",
         ],
     )
