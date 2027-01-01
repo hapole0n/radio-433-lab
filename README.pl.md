@@ -109,10 +109,10 @@ symulowane radio.
 
 Skrypt znalazł dwa błędy. Pierwszy był już w naszym sprawozdaniu: zamieniliśmy wschód z zachodem. 11 grudnia żarówka
 świeciłaby 7,5 godziny w dzień i pół godziny po ciemku, a według zadania miała świecić 15 godzin po ciemku.
-Drugiego nie zauważyliśmy na zajęciach: gdy pierwszy przekaźnik jest włączony, „wyłącz wszystko” go wyłącza, ta zmiana
-uruchamia scenę żarówki i **żarówka się zapala**. Dzieje się tak w 32 z 64 możliwych stanów.
-`ook433 scenes --corrected` odtwarza poprawioną tabelę. Wszystko to wynika z samej tabeli, na urządzeniach tego nie
-sprawdzałem.
+Drugiego nie zauważyliśmy na zajęciach. Sprawozdanie mówi, że przekaźnik wyzwala scenę żarówki, ale nie podaje, czy
+tylko przy włączeniu, czy przy każdej zmianie. Jeżeli przy każdej, to „wyłącz wszystko” wyłącza pierwszy przekaźnik, ta
+zmiana uruchamia scenę i **żarówka się zapala**, w 32 z 64 możliwych stanów. `ook433 scenes --corrected` odtwarza
+poprawioną tabelę. Wszystko to wynika z samej tabeli, na urządzeniach tego nie sprawdzałem.
 
 ![Godziny świecenia w 2026 roku: tak, jak ustawiliśmy na zajęciach, i tak, jak chciało zadanie](docs/assets/sun.png)
 
@@ -139,7 +139,7 @@ ramek. Jeżeli któryś bit zbierze mniej niż ćwierć średniej, dekoder nie p
 | Problem | Po czym było widać | Zmiana |
 |---|---|---|
 | Sceny zależne od słońca miały zamienione warunki | zrzuty ekranu w sprawozdaniu | `scenes.toml` ma obie wersje, a test liczy godziny świecenia |
-| „Wyłącz wszystko” zostawiało włączoną żarówkę | sprawdzenie wszystkich 64 stanów | żarówka przejmuje stan przekaźnika, zamiast się przełączać |
+| „Wyłącz wszystko” może zostawić włączoną żarówkę | sprawdzenie wszystkich 64 stanów | żarówka przejmuje stan przekaźnika, zamiast się przełączać |
 | Pierwsza ramka po ciszy często ginęła, także przy silnym sygnale | jedna ramka przy 14 do 24 dB: odczytane od 74 do 76%, commit 7817c99 | T wynika z samej pauzy, bo impuls przed nią często zlewał się z szumem: teraz 100% |
 | Jeden skok szumu w długiej pauzie zasłaniał całą ramkę | impulsy trzy razy dłuższe przy 8 dB: odczytane 23%, commit 3096cd1 | impuls dużo krótszy od sąsiednich pauz jest pomijany: teraz 94% |
 | Drugi pilot zaraz po pierwszym nie był słyszany | po przerwie do 1 ms odczytane 0 z 300 drugich naciśnięć, commit 7817c99 | po każdej odpowiedzi głosowanie zaczyna się od nowa: 300 z 300 |

@@ -63,7 +63,8 @@ when = { sun = "set", minutes = 30 }
 do = ["lamp off"]
 right = { sun = "rise", minutes = -30 }
 
-# One scene starts another one: a tap switches the relay, and the lamp switches after the relay.
+# One scene starts another one: a tap switches the relay, and the lamp switches after the relay. The report does not say
+# whether only switching the relay on starts the scene of the lamp or every change. Here every change does.
 [[scene]]
 name = "relay"
 when = { tap = "relay" }

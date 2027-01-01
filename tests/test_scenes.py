@@ -58,6 +58,7 @@ def test_one_scene_starts_the_next_one():
 
 
 def test_all_off_leaves_the_lamp_on_when_the_relay_was_on():
+    # if every change of the relay starts the scene of the lamp, see the comment in scenes.toml
     devices, table = sc.load()
     bad = sc.all_off_fails(devices, table)
     assert len(bad) == 32

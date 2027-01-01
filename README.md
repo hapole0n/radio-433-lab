@@ -106,9 +106,10 @@ The bridge passes the button on, and the app starts a scene. The table from our 
 
 The script found two mistakes. The first one was already in our report: sunrise and sunset were swapped. On 11 December
 the lamp would be on for 7.5 hours of daylight and half an hour of darkness, and the task wanted 15 hours of
-darkness. The second one we did not see in class: when the first relay is on, "everything off" switches it off, that
-change starts the scene of the lamp, and **the lamp goes on**. It happens in 32 of the 64 possible states.
-`ook433 scenes --corrected` plays the repaired table. All this follows from the table, it was not tried on the devices.
+darkness. The second one we did not see in class. Our report says that the relay starts the scene of the lamp, but not
+whether only switching on does it or every change. If it is every change, "everything off" switches the first relay off,
+that starts the scene, and **the lamp goes on**, in 32 of the 64 possible states. `ook433 scenes --corrected` plays the
+repaired table. All this follows from the table, it was not tried on the devices.
 
 ![Hours of light in 2026: as we set it in class, and as the task meant it](docs/assets/sun.png)
 
@@ -135,7 +136,7 @@ with less than a quarter of the average vote, the decoder says nothing.
 | Problem | How it showed | Change |
 |---|---|---|
 | The scenes of the sun had swapped conditions | screenshots in the report | `scenes.toml` keeps both versions, a test counts the hours |
-| "Everything off" left the lamp on | found by trying all 64 states | the lamp takes the state of the relay instead of switching |
+| "Everything off" can leave the lamp on | found by trying all 64 states | the lamp takes the state of the relay instead of switching |
 | The first frame after silence was often lost, also with a strong signal | one frame at 14 to 24 dB: 74 to 76% decoded, commit 7817c99 | T comes from the pause alone, the pulse before it was often glued to noise: now 100% |
 | One spike of noise in the long pause hid the whole frame | pulses three times as long at 8 dB: 23% decoded, commit 3096cd1 | a pulse much shorter than the pauses around it is ignored: now 94% |
 | A second remote right after the first one was not heard | 0 of 300 second presses decoded after a pause of up to 1 ms, commit 7817c99 | the vote starts again after every answer: 300 of 300 |
