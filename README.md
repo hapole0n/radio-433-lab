@@ -9,7 +9,7 @@
 
 In class our group switched relays and a lamp with a 433 MHz remote. The radio signal itself was not recorded, so all
 signals here are **simulated** after the typical pulses of such remotes. The decoder, in C and in Python, lets the four
-repeated frames of a press vote. It reads 95% of the presses at a signal to noise ratio of 6.8 dB. The simple way,
+repeated frames of a press vote. It reads 95% of the presses at a signal to noise ratio of 6.9 dB. The simple way,
 to believe the first good frame, needs 8.0 dB. At 8 dB the vote gave no wrong code in 2000 presses, the simple way 64.
 
 ![Our stand in class: the lamp, three relays, the radio bridge, the phone, and the remote with eight buttons](docs/assets/stand.webp)
@@ -30,17 +30,17 @@ All of it is simulation. `python tools/measure.py` repeats the table and writes 
 
 | What | Frames vote | First good frame | Two equal frames |
 |---|---|---|---|
-| Signal to noise ratio for 95% of the presses, 4 frames | **6.8 dB** | 8.0 dB | 9.2 dB |
-| The same with 2 frames | 8.7 dB | 9.0 dB | 10.7 dB |
+| Signal to noise ratio for 95% of the presses, 4 frames | **6.9 dB** | 8.0 dB | 9.2 dB |
+| The same with 2 frames | 8.6 dB | 9.0 dB | 10.7 dB |
 | The same with 1 frame | 10.7 dB | 10.7 dB | not possible |
 | Wrong codes in 1000 presses at 8 dB, 4 frames | 0 | 32 | 0 |
-| Answer after the start of the press at 14 dB, median | 90 ms | 44 ms | 89 ms |
+| Answer after the start of the press at 14 dB, median | 89.8 ms | 44.5 ms | 89.3 ms |
 | Presses heard in 120 minutes of noise alone | 0 | 0 | 0 |
 
 ![Share of decoded presses against the signal to noise ratio](docs/assets/noise.png)
 
-Every point is 2000 presses. The vote waits for a second frame, so its answer comes after 90 ms instead of
-44 ms. With very weak signals it is sometimes wrong, at most 23 times in 1000 presses, at 4 dB. Two equal
+Every point is 2000 presses. The vote waits for a second frame, so its answer comes after 89.8 ms instead of
+44.5 ms. With very weak signals it is sometimes wrong, at most 23 times in 1000 presses, at 4 dB. Two equal
 frames were never wrong in this test, but they lose the most weak presses. With a receiver that turns its gain up in
 silence, as simple modules usually do, the vote needs 7.9 dB.
 
@@ -105,7 +105,7 @@ The bridge passes the button on, and the app starts a scene. The table from our 
 *Our lamp and our two scenes of the sun. The app is in Ukrainian: 30 minutes after sunrise the lamp goes on, 30 minutes after sunset off.*
 
 The script found two mistakes. The first one was already in our report: sunrise and sunset were swapped. On 11 December
-the lamp would be on for 7.5 hours of daylight and half an hour of darkness, and the task wanted 15.1 hours of
+the lamp would be on for 7.5 hours of daylight and half an hour of darkness, and the task wanted 15 hours of
 darkness. The second one we did not see in class: when the first relay is on, "everything off" switches it off, that
 change starts the scene of the lamp, and **the lamp goes on**. It happens in 32 of the 64 possible states.
 `ook433 scenes --corrected` plays the repaired table. All this follows from the table, it was not tried on the devices.

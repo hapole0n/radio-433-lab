@@ -9,7 +9,7 @@
 
 Na zajęciach nasza grupa przełączała przekaźniki i żarówkę pilotem 433 MHz. Samego sygnału radiowego nie nagraliśmy,
 dlatego wszystkie sygnały są tu **symulowane** według typowych impulsów takich pilotów. Dekoder, w C i w Pythonie, pozwala
-głosować czterem powtórzonym ramkom jednego naciśnięcia. Odczytuje 95% naciśnięć przy stosunku sygnału do szumu 6,8 dB.
+głosować czterem powtórzonym ramkom jednego naciśnięcia. Odczytuje 95% naciśnięć przy stosunku sygnału do szumu 6,9 dB.
 Prosta metoda, która wierzy pierwszej dobrej ramce, potrzebuje 8,0 dB. Przy 8 dB głosowanie nie podało ani jednego
 błędnego kodu na 2000 naciśnięć, a prosta metoda podała ich 64.
 
@@ -31,16 +31,16 @@ Wszystko to symulacja. `python tools/measure.py` powtarza tabelę i zapisuje [`r
 
 | Co | Ramki głosują | Pierwsza dobra ramka | Dwie takie same ramki |
 |---|---|---|---|
-| Stosunek sygnału do szumu dla 95% naciśnięć, 4 ramki | **6,8 dB** | 8,0 dB | 9,2 dB |
-| To samo przy 2 ramkach | 8,7 dB | 9,0 dB | 10,7 dB |
+| Stosunek sygnału do szumu dla 95% naciśnięć, 4 ramki | **6,9 dB** | 8,0 dB | 9,2 dB |
+| To samo przy 2 ramkach | 8,6 dB | 9,0 dB | 10,7 dB |
 | To samo przy 1 ramce | 10,7 dB | 10,7 dB | niemożliwe |
 | Błędne kody na 1000 naciśnięć przy 8 dB, 4 ramki | 0 | 32 | 0 |
-| Odpowiedź od początku naciśnięcia przy 14 dB, mediana | 90 ms | 44 ms | 89 ms |
+| Odpowiedź od początku naciśnięcia przy 14 dB, mediana | 89,8 ms | 44,5 ms | 89,3 ms |
 | Naciśnięcia usłyszane przez 120 minut w samym szumie | 0 | 0 | 0 |
 
 ![Odsetek odczytanych naciśnięć w zależności od stosunku sygnału do szumu](docs/assets/noise.png)
 
-Każdy punkt to 2000 naciśnięć. Głosowanie czeka na drugą ramkę, więc odpowiada po 90 ms zamiast po 44 ms. Przy
+Każdy punkt to 2000 naciśnięć. Głosowanie czeka na drugą ramkę, więc odpowiada po 89,8 ms zamiast po 44,5 ms. Przy
 bardzo słabym sygnale czasem się myli, najwyżej 23 razy na 1000 naciśnięć, przy 4 dB. Dwie takie same ramki nie
 pomyliły się w tym teście ani razu, ale tracą najwięcej słabych naciśnięć. Z odbiornikiem, który w ciszy zwiększa
 wzmocnienie, jak to zwykle robią proste moduły, głosowanie potrzebuje 7,9 dB.
@@ -52,8 +52,8 @@ wzmocnienie, jak to zwykle robią proste moduły, głosowanie potrzebuje 7,9 dB.
   pozostaje wolna. Kod, którego nikt nie wysłał, wyszedł najwyżej w 22 przypadkach na 1000, a przy pierwszej
   dobrej ramce nawet w 215.
 - **Zły zegar.** Zegar takich pilotów zwykle ustala rezystor i nie jest on dokładny. Dekoder mierzy jednostkę T przed
-  każdą ramką, więc przy 14 dB radzi sobie z impulsami o długości od 0,45 do 3,4 wartości nominalnej. Granice wynikają
-  z zakresu, który przeszukuje: od 150 do 1200 us.
+  każdą ramką, więc przy 14 dB radzi sobie z impulsami o długości od 0,45 do 3,4 wartości nominalnej.
+  Granice wynikają z zakresu, który przeszukuje: od 150 do 1200 us.
 
 Wersja w C działa też na układzie ATmega328P symulowanym przez simavr. Zajmuje 4672 B pamięci programu i 281 B pamięci
 RAM, a przy 16 MHz potrzebuje 76% czasu procesora. Dała tę samą odpowiedź co Python dla 24 z 24 sygnałów.
@@ -108,7 +108,7 @@ symulowane radio.
 *Nasza żarówka i nasze dwie sceny zależne od słońca. Aplikacja jest po ukraińsku: 30 minut po wschodzie żarówka się włącza, 30 minut po zachodzie wyłącza.*
 
 Skrypt znalazł dwa błędy. Pierwszy był już w naszym sprawozdaniu: zamieniliśmy wschód z zachodem. 11 grudnia żarówka
-świeciłaby 7,5 godziny w dzień i pół godziny po ciemku, a według zadania miała świecić 15,1 godziny po ciemku.
+świeciłaby 7,5 godziny w dzień i pół godziny po ciemku, a według zadania miała świecić 15 godzin po ciemku.
 Drugiego nie zauważyliśmy na zajęciach: gdy pierwszy przekaźnik jest włączony, „wyłącz wszystko” go wyłącza, ta zmiana
 uruchamia scenę żarówki i **żarówka się zapala**. Dzieje się tak w 32 z 64 możliwych stanów.
 `ook433 scenes --corrected` odtwarza poprawioną tabelę. Wszystko to wynika z samej tabeli, na urządzeniach tego nie

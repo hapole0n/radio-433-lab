@@ -2,9 +2,9 @@
  "noise": {
   "presses_per_point": 2000,
   "snr_db_for_95_percent": {
-   "1 frames": { "widths": 10.7, "twice": null, "vote": 10.68 },
-   "2 frames": { "widths": 8.98, "twice": 10.73, "vote": 8.65 },
-   "4 frames": { "widths": 8.03, "twice": 9.19, "vote": 6.85 }
+   "1 frames": { "widths": 10.701, "twice": null, "vote": 10.681 },
+   "2 frames": { "widths": 8.978, "twice": 10.735, "vote": 8.646 },
+   "4 frames": { "widths": 8.03, "twice": 9.191, "vote": 6.853 }
   },
   "table": {
    "1 frames": {
@@ -228,7 +228,7 @@
  "gain": {
   "presses_per_point": 1000,
   "time_constant_ms": 100,
-  "snr_db_for_95_percent": { "widths": 8.66, "twice": 9.77, "vote": 7.86 },
+  "snr_db_for_95_percent": { "widths": 8.659, "twice": 9.771, "vote": 7.86 },
   "table": {
    "3": {
     "widths": { "percent": 0.0, "interval": [ 0.0, 0.38 ], "wrong_codes_per_1000": 0.0, "median_ms": null },

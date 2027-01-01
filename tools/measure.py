@@ -74,7 +74,7 @@ def level_for(points: dict[float, float], percent: float) -> float | None:
     levels = sorted(points)
     for a, b in itertools.pairwise(levels):
         if points[a] < percent <= points[b]:
-            return round(a + (b - a) * (percent - points[a]) / (points[b] - points[a]), 2)
+            return round(a + (b - a) * (percent - points[a]) / (points[b] - points[a]), 3)
     return None
 
 
