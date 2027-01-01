@@ -1,2 +1,3 @@
 * text=auto eol=lf
 coursework/** -text
+*.ipynb linguist-documentation
