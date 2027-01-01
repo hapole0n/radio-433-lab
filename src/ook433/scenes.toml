@@ -1,0 +1,81 @@
+# The scenes of laboratory 4, from the report in coursework/report.
+# do: "device on", "device off", "device toggle", "all off". Relays with two channels are written device.channel.
+
+devices = ["powr2", "dualr2.1", "dualr2.2", "dualr3.1", "dualr3.2", "lamp"]
+
+[[scene]]
+name = "button 1"
+when = { button = 1 }
+do = ["powr2 toggle"]
+
+[[scene]]
+name = "button 2"
+when = { button = 2 }
+do = ["dualr2.1 on", "dualr2.2 off", "dualr3.1 on", "dualr3.2 off"]
+
+[[scene]]
+name = "button 3"
+when = { button = 3 }
+do = ["dualr2.1 off", "dualr2.2 on", "dualr3.1 off", "dualr3.2 on"]
+
+[[scene]]
+name = "button 4"
+when = { button = 4 }
+do = ["all off"]
+
+[[scene]]
+name = "button 5"
+when = { button = 5 }
+do = ["lamp toggle"]
+
+[[scene]]
+name = "P6"
+when = { button = 6 }
+do = ["lamp on"]
+
+[[scene]]
+name = "P7"
+when = { button = 7 }
+do = ["lamp off"]
+
+[[scene]]
+name = "Wp_1min"
+when = { tap = "Wp_1min" }
+after = 60
+do = ["lamp on"]
+
+[[scene]]
+name = "Wp_1min_off"
+when = { tap = "Wp_1min_off" }
+after = 60
+do = ["lamp off"]
+
+# As it was set in class. Both conditions are wrong: the task said 30 minutes after sunset and 30 minutes before sunrise.
+[[scene]]
+name = "On_30min"
+when = { sun = "rise", minutes = 30 }
+do = ["lamp on"]
+right = { sun = "set", minutes = 30 }
+
+[[scene]]
+name = "Off_30min"
+when = { sun = "set", minutes = 30 }
+do = ["lamp off"]
+right = { sun = "rise", minutes = -30 }
+
+# One scene starts another one: a tap switches the relay, and the lamp switches after the relay. The report does not say
+# whether only switching the relay on starts the scene of the lamp or every change. Here every change does.
+[[scene]]
+name = "relay"
+when = { tap = "relay" }
+do = ["powr2 toggle"]
+
+[[scene]]
+name = "lamp follows the relay"
+when = { changed = "powr2" }
+do = ["lamp toggle"]
+
+[[scene]]
+name = "leaving"
+when = { tap = "leaving" }
+do = ["all off"]
