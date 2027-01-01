@@ -23,11 +23,13 @@ błędnego kodu na 2000 naciśnięć, a prosta metoda podała ich 64.
 
 Pilot mówi to samo kilka razy. W tym filmie szum uszkodził każdą ramkę. Program, który mierzy pojedyncze impulsy, wyrzuca
 wszystkie trzy. Drugi dekoder sumuje sygnał wewnątrz każdego bitu i pozwala ramkom głosować. Film powstał z próbek i ze
-stanu dekodera z tego repozytorium i jest 70 razy wolniejszy od sygnału.
+stanu dekodera z tego repozytorium i jest 70 razy wolniejszy od sygnału. Naciśnięcie w filmie jest wybrane: na 10 000
+prób z tym samym przyciskiem przy 7 dB w 29% kod odczytało wyłącznie głosowanie, a w 0,9% wyłącznie prosta metoda.
 
 ## Wyniki
 
-Wszystko to symulacja. `python tools/measure.py` powtarza tabelę i zapisuje [`results.json`](results.json).
+Wszystko to symulacja. Stosunek sygnału do szumu to moc włączonej nośnej względem mocy szumu w paśmie próbek, czyli
+20 kHz. `python tools/measure.py` powtarza tabelę i zapisuje [`results.json`](results.json).
 
 | Co | Ramki głosują | Pierwsza dobra ramka | Dwie takie same ramki |
 |---|---|---|---|
@@ -93,7 +95,7 @@ Brama przekazuje przycisk dalej, a aplikacja uruchamia scenę. Tabela z naszego 
 [`scenes.toml`](src/ook433/scenes.toml). Polecenie `ook433 scenes` odtwarza ją, a każde naciśnięcie przechodzi przez
 symulowane radio.
 
-| Początek | Działanie |
+| Co uruchamia scenę | Działanie |
 |---|---|
 | Przycisk 1 | przełącza pierwszy przekaźnik |
 | Przyciski 2 i 3 | kanał 1 włączony i 2 wyłączony, potem odwrotnie, na dwóch przekaźnikach |
@@ -119,7 +121,7 @@ poprawioną tabelę. Wszystko to wynika z samej tabeli, na urządzeniach tego ni
 ## Jak to działa
 
 ```mermaid
-flowchart LR
+flowchart TB
   B[przycisk] --> P["24 bity, powtórzone"] --> A["impulsy i szum<br/>signal.py"] --> L["poziom między<br/>1 a 0"]
   L --> T["pauza 31 T<br/>daje jednostkę T"] --> V["suma w każdym bicie,<br/>ramki głosują"] --> S[scena]
 ```
@@ -188,14 +190,15 @@ print(decode(samples))
   liczby porównują dekodery między sobą, a nie mówią nic o prawdziwym mieszkaniu ani o zasięgu w metrach.
 - Szum jest biały. Prawdziwe zakłócenia na 433 MHz przychodzą seriami z innych urządzeń.
 - Początek ramki dekoder poznaje po pauzie. Poniżej 7 dB to jego słabe miejsce, a pojedyncza ramka potrzebuje 10,7 dB.
-- Podpis i licznik są lekcją. Produkt potrzebuje jeszcze bezpiecznego przechowywania kluczy i sposobu parowania pilotów.
+- Podpis i licznik służą tu tylko do nauki. Produkt potrzebuje jeszcze bezpiecznego przechowywania kluczy i sposobu
+  parowania pilotów.
 - **Pomysły na później:** szukanie ramki przez korelację, zakłócenia seriami, nagranie własnego pilota obok symulacji.
 
 ## O projekcie
 
 Laboratorium 4 z przedmiotu *Systemy zarządzania budynkiem*, studia magisterskie na Politechnice Lubelskiej, jesień 2026.
 Zespół na zajęciach: Oleh Kropyva, Illia Lipsha, Ihor Paukov, Fedorchuk. Sprawozdanie w `coursework/` jest wspólne dla
-całego zespołu. Pakiet, pomiary i filmy powstały w grudniu 2026.
+całego zespołu. Pakiet, pomiary i filmy powstały w grudniu 2026 i w styczniu 2027.
 
 Pliki z `coursework/` trafiły do gita w grudniu 2026, a każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia,
 w którym powstało.

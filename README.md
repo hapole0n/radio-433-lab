@@ -22,11 +22,15 @@ to believe the first good frame, needs 8.0 dB. At 8 dB the vote gave no wrong co
 
 A remote says the same thing several times. In this film every frame is damaged by noise. A program that measures single
 pulses throws all of them away. The second decoder adds up the signal inside every bit and lets the frames vote. The
-film is made from the samples and the state of the decoder in this repository, 70 times slower than the signal.
+film is made from the samples and the state of the decoder in this repository, 70 times slower than the signal. The press
+in it is a chosen one: of 10,000 presses of the same button at 7 dB, 29% were read by the vote alone and 0.9% by the
+simple way alone.
 
 ## Results
 
-All of it is simulation. `python tools/measure.py` repeats the table and writes [`results.json`](results.json).
+All of it is simulation. The signal to noise ratio is the power of the carrier while it is on against the power of the
+noise in the band of the samples, 20 kHz. `python tools/measure.py` repeats the table and writes
+[`results.json`](results.json).
 
 | What | Frames vote | First good frame | Two equal frames |
 |---|---|---|---|
@@ -116,7 +120,7 @@ repaired table. All this follows from the table, it was not tried on the devices
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   B[button] --> P["24 bits, repeated"] --> A["pulses and noise<br/>signal.py"] --> L["level between<br/>on and off"]
   L --> T["pause of 31 T<br/>gives the unit T"] --> V["sum inside every bit,<br/>frames vote"] --> S[scene]
 ```
@@ -193,7 +197,8 @@ print(decode(samples))
 
 Laboratory 4 of the course *Building management systems* (Systemy zarządzania budynkiem), master's degree at Lublin
 University of Technology, autumn 2026. Team in class: Oleh Kropyva, Illia Lipsha, Ihor Paukov, Fedorchuk. The report in
-`coursework/` belongs to the whole team. The package, the measurements and the films are from December 2026.
+`coursework/` belongs to the whole team. The package, the measurements and the films are from December 2026 and
+January 2027.
 
 The files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else
 carries the day on which it was written.

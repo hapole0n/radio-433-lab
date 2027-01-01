@@ -112,6 +112,13 @@ def test_first_paragraph(file):
 
 
 @pytest.mark.parametrize("file", ["README.md", "README.pl.md"])
+def test_the_press_of_the_film_is_a_chosen_one(file):
+    vote, widths = (R["film"]["read_by_one_alone"][mode]["percent"] for mode in ("vote", "widths"))
+    text = " ".join(readme(file).split()).replace(",", ".")
+    assert re.search(rf"{R['film']['snr_db']} dB.{{,10}} {vote:.0f}% .{{,50}} {widths:.1f}% ", text)
+
+
+@pytest.mark.parametrize("file", ["README.md", "README.pl.md"])
 def test_links_and_pictures_exist(file):
     links = re.findall(r"\]\(([^)#]+)\)", readme(file))
     assert len(links) > 15

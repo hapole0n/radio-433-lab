@@ -803,5 +803,13 @@
     }
    }
   }
+ },
+ "film": {
+  "presses": 10000,
+  "snr_db": 7,
+  "read_by_one_alone": {
+   "vote": { "percent": 29.19, "interval": [ 28.31, 30.09 ] },
+   "widths": { "percent": 0.89, "interval": [ 0.72, 1.09 ] }
+  }
  }
 }

@@ -169,6 +169,18 @@ def scenes(*_) -> dict:
     }
 
 
+def film(n: int, rng: np.random.Generator) -> dict:
+    """The film decode.webp shows a chosen press. How often does one decoder read this button and the other one not?"""
+    bits, channel = sc.code_of_button(6), Channel(7, lead_ms=15, tail_ms=70)
+    alone = {"vote": 0, "widths": 0}
+    for _ in range(n):
+        samples = receive([(transmit(Remote(bits), rng), 0.0, 0)], channel, rng)
+        vote, widths = (any(f.bits == bits for f in native.decode(samples, mode)) for mode in (VOTE, WIDTHS))
+        alone["vote"] += vote and not widths
+        alone["widths"] += widths and not vote
+    return {"presses": n, "snr_db": channel.snr_db, "read_by_one_alone": {m: share(k, n) for m, k in alone.items()}}
+
+
 PARTS = {
     "noise": (noise, 2000),
     "gain": (gain, 1000),
@@ -177,6 +189,7 @@ PARTS = {
     "silence": (silence, 120),
     "lesson": (lesson, 1000),
     "scenes": (scenes, 0),
+    "film": (film, 10_000),
 }
 
 if __name__ == "__main__":
